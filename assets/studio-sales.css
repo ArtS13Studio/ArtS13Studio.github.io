@@ -127,11 +127,7 @@
   body.music-page .floating-contact, .global-player.is-expanded ~ .floating-contact { display: none; }
 }
 
-/* --- Telegram в заявке и пометка лимитированного тиража --- */
-.order-sheet-actions { grid-template-columns: 1fr 1fr; }
-.order-sheet-actions .order-sheet-vk { grid-column: 1 / -1; }
-.order-sheet-tg { background: transparent; color: #f3f1ec; border-color: #5b6a74 !important; }
-.order-sheet-tg:hover { border-color: #2aabee !important; }
+/* --- Пометка лимитированного тиража --- */
 .order-sheet-limited { margin: -4px 0 0; padding: 8px 12px; border-left: 3px solid #ed0928; background: rgba(237, 9, 40, .1); color: #ffd9de; font-size: 13px; }
 .order-sheet-limited[hidden] { display: none; }
 .limited-edition-badge { display: inline-block; margin: 2px 0 6px; padding: 4px 10px; border: 1px solid rgba(237, 9, 40, .6); color: #ffb3bd; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }

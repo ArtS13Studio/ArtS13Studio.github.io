@@ -6,7 +6,6 @@
   'use strict';
   const EMAIL = 'art13studio@vk.com';
   const VK_CHAT = 'https://vk.me/arts13studio';
-  const TG_CHAT = 'https://t.me/Art13th';
   const SITE = 'https://arts13studio.github.io';
 
   // Закреплённая кнопка связи на телефоне (показывается CSS только на узком экране).
@@ -68,11 +67,10 @@
       </label>
       <div class="order-sheet-actions">
         <button type="button" class="order-sheet-vk" data-order-send="vk">Написать во ВКонтакте</button>
-        <button type="button" class="order-sheet-tg" data-order-send="tg">Написать в Telegram</button>
         <button type="button" class="order-sheet-mail" data-order-send="mail">Отправить на почту</button>
       </div>
       <p class="order-sheet-status" data-order-status role="status" aria-live="polite"></p>
-      <p class="order-sheet-note">Футболка с принтом обычно стоит от 1 500 до 5 000 ₽ — зависит от размера и способа печати. Доставка по России: СДЭК или Ozon Доставка.<br />Заявка ни к чему не обязывает. Ответим, подтвердим наличие основы, размер, стоимость и срок — оплата только после согласования. <a href="${SITE}/order/">Как проходит заказ</a></p>
+      <p class="order-sheet-note">Вся связь — через ВКонтакте: сообщение придёт менеджерам студии. Доставка по России: СДЭК или Ozon Доставка.<br />Заявка ни к чему не обязывает. Ответим, подтвердим наличие основы, размер, стоимость и срок — оплата только после согласования. <a href="${SITE}/order/">Как проходит заказ</a></p>
     </form>`;
   document.body.append(dialog);
 
@@ -127,13 +125,11 @@
       status.textContent = 'Открываем почту — письмо уже заполнено, осталось нажать «Отправить».';
       return;
     }
-    const tg = send.dataset.orderSend === 'tg';
-    const where = tg ? 'Telegram' : 'ВКонтакте';
     const copied = await copy(text);
-    window.open(tg ? TG_CHAT : VK_CHAT, '_blank', 'noopener');
+    window.open(VK_CHAT, '_blank', 'noopener');
     status.textContent = copied
-      ? `Текст заявки скопирован. Вставьте его в сообщение в ${where} и отправьте.`
-      : `Откройте чат в ${where} и перечислите выбранное: вещь, цвет, размер и количество.`;
+      ? 'Текст заявки скопирован. Вставьте его в сообщение группе во ВКонтакте и отправьте.'
+      : 'Откройте сообщения группы во ВКонтакте и перечислите выбранное: вещь, цвет, размер и количество.';
   });
 
   dialog.addEventListener('close', () => { opener?.focus(); });
