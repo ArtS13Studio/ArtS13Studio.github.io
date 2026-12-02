@@ -1,0 +1,128 @@
+/* Путь покупателя: заметная кнопка «Заказать», заявка у вещи, компактный баннер статистики.
+   Подключается последним, поэтому переопределяет старые слои без правки их файлов. */
+
+/* --- Шапка: «Заказать» — главная кнопка, «Музыка» — обычный пункт --- */
+.studio-header .studio-contact-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px;
+  background: #ed0928; color: #fff; border: 1px solid #ed0928;
+  font: 400 17px/1 "Caesar Dressing Cyrillic", serif; letter-spacing: .04em; font-synthesis: none;
+  box-shadow: 0 6px 22px rgba(237, 9, 40, .28);
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.studio-header .studio-contact-link:hover { background: #ff2a46; box-shadow: 0 8px 28px rgba(237, 9, 40, .42); transform: translateY(-1px); }
+.studio-header .studio-music-link {
+  min-height: 44px; padding: 0 4px; border: 0 !important; background: none !important; box-shadow: none !important;
+  color: #c5c7c7; font: 600 12px/1.3 Arial, sans-serif; letter-spacing: .035em;
+}
+.studio-header .studio-music-link::before, .studio-header .studio-music-link::after { display: none !important; }
+.studio-header .studio-music-link:hover, .studio-header .studio-music-link[aria-current] {
+  color: #fff5e7; text-decoration: underline; text-decoration-color: #ed0928; text-underline-offset: 8px; transform: none; filter: none;
+}
+@media (max-width: 1160px) {
+  /* Когда включено компактное меню, музыка живёт в нём, а в шапке остаётся «Заказать». */
+  .studio-header .studio-music-link { display: none; }
+  .studio-header .studio-contact-link { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .studio-header .studio-contact-link { display: inline-flex; margin-left: auto; min-height: 40px; padding: 0 14px; font-size: 15px; }
+}
+
+/* --- Баннер статистики: компактная плашка внизу, не закрывает первый экран --- */
+.analytics-choice:not([hidden]) {
+  position: fixed; z-index: 1003; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px)); margin: 0 !important;
+  grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; padding: 12px 16px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .55);
+}
+.analytics-choice h2 { display: none; }
+.analytics-choice p { font-size: 12px !important; line-height: 1.5 !important; }
+.analytics-choice .analytics-actions { display: flex; gap: 8px; }
+.analytics-choice .analytics-actions button { min-height: 40px; padding: 0 14px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .analytics-choice:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .analytics-choice .analytics-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Карточка вещи: «Хочу такую» — кнопка, а не строка текста --- */
+.catalog-card-actions .catalog-discuss {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; margin-top: 4px; padding: 0 20px;
+  background: #ed0928; color: #fff !important; border: 1px solid #ed0928; text-decoration: none !important;
+  font: 400 17px/1 "Caesar Dressing Cyrillic", serif; letter-spacing: .04em; font-synthesis: none;
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.catalog-card-actions .catalog-discuss:hover { background: #ff2a46; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(237, 9, 40, .35); }
+
+/* --- Окно заявки --- */
+.order-sheet {
+  width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: 0; border: 1px solid #3d4b55; border-top: 3px solid #ed0928;
+  background: #0d1215; color: #ede8df; box-shadow: 0 30px 90px rgba(0, 0, 0, .7);
+}
+.order-sheet::backdrop { background: rgba(3, 5, 7, .78); backdrop-filter: blur(3px); }
+.order-sheet-form { position: relative; display: grid; gap: 14px; padding: 26px 24px 22px; font: 400 14px/1.5 Manrope, Arial, sans-serif; }
+.order-sheet-close { position: absolute; top: 8px; right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #c9d1d6; font-size: 30px; line-height: 1; cursor: pointer; }
+.order-sheet-close:hover { color: #fff; }
+.order-sheet-eyebrow { margin: 0; color: #ed0928; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.order-sheet h2 { margin: -6px 0 0; padding-right: 40px; font: 400 32px/1.1 "Caesar Dressing Cyrillic", serif; text-transform: uppercase; }
+.order-sheet-ref { margin: -10px 0 0; color: #8f9ba3; font-size: 12px; }
+.order-sheet-ref:empty { display: none; }
+.order-sheet fieldset { margin: 0; padding: 0; border: 0; }
+.order-sheet legend, .order-sheet-form > label, .order-sheet-row label { margin-bottom: 6px; color: #c9d1d6; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.order-sheet-form > label, .order-sheet-row label { display: grid; gap: 6px; }
+.order-sheet label > span { color: #75818a; font-weight: 400; }
+.order-sheet-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-sheet-choice legend { width: 100%; }
+.order-sheet-choice label { position: relative; cursor: pointer; }
+.order-sheet-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.order-sheet-choice label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #3d4b55; color: #dfe4e7; font-size: 13px; font-weight: 500; letter-spacing: 0; transition: border-color .15s, background .15s; }
+.order-sheet-choice label:has(input:checked) { border-color: #ed0928; background: rgba(237, 9, 40, .14); color: #fff; }
+.order-sheet-choice label:has(input:focus-visible) { outline: 2px solid #ed0928; outline-offset: 2px; }
+.order-sheet-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; }
+.order-sheet select, .order-sheet input[type="text"], .order-sheet input[type="number"], .order-sheet textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #3d4b55; border-radius: 0;
+  background: #070a0c; color: #f3f1ec; font: 400 14px/1.4 Manrope, Arial, sans-serif; letter-spacing: 0;
+}
+.order-sheet textarea { min-height: 64px; resize: vertical; }
+.order-sheet select:focus, .order-sheet input:focus, .order-sheet textarea:focus { outline: none; border-color: #ed0928; }
+.order-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.order-sheet-actions button { min-height: 50px; padding: 0 12px; border: 1px solid #ed0928; cursor: pointer; font: 400 16px/1.1 "Caesar Dressing Cyrillic", serif; letter-spacing: .03em; font-synthesis: none; }
+.order-sheet-vk { background: #ed0928; color: #fff; }
+.order-sheet-vk:hover { background: #ff2a46; }
+.order-sheet-mail { background: transparent; color: #f3f1ec; border-color: #5b6a74 !important; }
+.order-sheet-mail:hover { border-color: #ed0928 !important; }
+.order-sheet-status { margin: 0; color: #8fd3ff; font-size: 13px; }
+.order-sheet-status:empty { display: none; }
+.order-sheet-note { margin: 0; color: #8f9ba3; font-size: 12px; line-height: 1.55; }
+.order-sheet-note a { color: #dfe4e7; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .order-sheet-form { padding: 22px 16px 18px; gap: 12px; }
+  .order-sheet h2 { font-size: 26px; }
+  .order-sheet-actions { grid-template-columns: 1fr; }
+}
+
+/* --- Главная: подпись в первом экране не налезает на «Обсудить свой мерч» --- */
+.brand-hero-caption span:first-child { display: none; }
+.brand-hero-caption { justify-content: flex-end; }
+
+/* --- Главная: три направления студии вместо четырёх (музыка — отдельным блоком ниже) --- */
+.studio-directions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .studio-directions { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- Телефон: закреплённая кнопка «Написать нам» слева внизу (справа — «наверх» и плеер) --- */
+.floating-contact { display: none; }
+@media (max-width: 760px) {
+  .floating-contact {
+    position: fixed; z-index: 999; left: 14px;
+    bottom: calc(var(--player-height, 0px) + max(16px, env(safe-area-inset-bottom)));
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px;
+    background: #ed0928; color: #fff; border-radius: 999px;
+    font: 400 16px/1 "Caesar Dressing Cyrillic", serif; letter-spacing: .04em; font-synthesis: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .08);
+    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  }
+  .floating-contact.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+  body.music-page .floating-contact, .global-player.is-expanded ~ .floating-contact { display: none; }
+}
