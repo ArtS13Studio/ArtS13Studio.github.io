@@ -149,3 +149,7 @@
 @media (max-width: 900px) { .brand-prices-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .brand-prices { width: calc(100% - 28px); padding: 24px 16px; } .brand-prices-methods { grid-template-columns: minmax(0, 1fr); } .brand-prices-delivery a { display: inline-block; margin: 8px 0 0; } }
 @media (max-width: 480px) { .order-sheet-actions { grid-template-columns: minmax(0, 1fr); } }
+
+/* Карточка, на которую ведёт ссылка (#item-06 и т. п.), не получает отдельный фон — только рамку у фото. */
+.clothing-page .limited-card:target { background: transparent !important; }
+.limited-copy-fix, .limited-card-copy .limited-edition-badge { display: block; width: fit-content; margin: 4px 0 14px !important; }
