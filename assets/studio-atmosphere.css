@@ -22,9 +22,9 @@
 .music-library-hero > p:last-child { max-width: 610px; color: #d3dce4; text-shadow: 0 2px 8px #000; }
 .music-page .library-track { background: #080f15eF; }
 .music-page .album-section-header { text-shadow: 0 2px 10px #000; }
-.album-index-card[href='#album-three-generations'] { --album-index-image: url('music/shestviya-cover.webp'); }
-.album-index-card[href='#album-dark-music'] { --album-index-image: url('music/kod-vorona-cover.webp'); }
-.album-index-card[href='#album-singles'] { --album-index-image: url('music/runa-na-chastote-cover.webp'); }
+.album-index-card[href='#album-three-generations'] { --album-index-image: url('music/small/shestviya-cover.webp'); }
+.album-index-card[href='#album-dark-music'] { --album-index-image: url('music/small/kod-vorona-cover.webp'); }
+.album-index-card[href='#album-singles'] { --album-index-image: url('music/small/runa-na-chastote-cover.webp'); }
 @media (min-width: 1500px) { .music-library-hero { min-height: 510px; } }
 @media (max-width: 1040px) {
   .studio-story-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }

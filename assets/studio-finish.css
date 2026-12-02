@@ -266,3 +266,15 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
  .studio-art-board { padding: 18px 18px 24px; }
  .studio-approved-logo { padding: 10px; }
 }
+
+/* Карточки альбомов: название и подпись идут друг под другом, чтобы длинные названия не налезали на «Альбом · N треков».
+   Фон сдвинут вверх и затемнён снизу: надпись, нарисованная на самой обложке, не просвечивает под текстом карточки. */
+.album-index-card { grid-template-columns: minmax(0,1fr); align-content: end; gap: 6px; }
+.album-index-card strong { overflow-wrap: anywhere; }
+.album-index-card small { justify-self: start; white-space: normal; }
+.album-index-card::after {
+  background-image: linear-gradient(0deg, rgba(4,7,12,.96) 0%, rgba(4,7,12,.78) 45%, rgba(4,7,12,.35) 100%), linear-gradient(105deg, rgba(4,7,12,.9) 0%, rgba(9,9,20,.55) 60%, rgba(7,14,24,.3) 100%), var(--album-index-image);
+  background-position: center 22%;
+}
+/* У обложки «Шествия» надпись вверху, поэтому показываем её середину. */
+.album-index-card[href='#album-three-generations']::after { background-position: center 62%; }
