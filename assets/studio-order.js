@@ -6,6 +6,7 @@
   'use strict';
   const EMAIL = 'art13studio@vk.com';
   const VK_CHAT = 'https://vk.me/arts13studio';
+  const TG_CHAT = 'https://t.me/Art13th';
   const SITE = 'https://arts13studio.github.io';
 
   // Закреплённая кнопка связи на телефоне (показывается CSS только на узком экране).
@@ -34,6 +35,7 @@
       <p class="order-sheet-eyebrow">Заявка на вещь</p>
       <h2 id="order-sheet-title" data-order-title></h2>
       <p class="order-sheet-ref" data-order-ref></p>
+      <p class="order-sheet-limited" data-order-limited hidden></p>
       <fieldset class="order-sheet-choice">
         <legend>Цвет вещи</legend>
         <label><input type="radio" name="color" value="чёрный" checked /> Чёрный</label>
@@ -66,10 +68,11 @@
       </label>
       <div class="order-sheet-actions">
         <button type="button" class="order-sheet-vk" data-order-send="vk">Написать во ВКонтакте</button>
+        <button type="button" class="order-sheet-tg" data-order-send="tg">Написать в Telegram</button>
         <button type="button" class="order-sheet-mail" data-order-send="mail">Отправить на почту</button>
       </div>
       <p class="order-sheet-status" data-order-status role="status" aria-live="polite"></p>
-      <p class="order-sheet-note">Заявка ни к чему не обязывает. Ответим, подтвердим наличие основы, размер, стоимость и срок — оплата только после согласования. <a href="${SITE}/order/">Как проходит заказ</a></p>
+      <p class="order-sheet-note">Футболка с принтом обычно стоит от 1 500 до 5 000 ₽ — зависит от размера и способа печати. Доставка по России: СДЭК или Ozon Доставка.<br />Заявка ни к чему не обязывает. Ответим, подтвердим наличие основы, размер, стоимость и срок — оплата только после согласования. <a href="${SITE}/order/">Как проходит заказ</a></p>
     </form>`;
   document.body.append(dialog);
 
@@ -83,7 +86,8 @@
     const title = link.dataset.orderItem || card?.querySelector('h2, h3')?.textContent.trim() || 'Вещь из каталога';
     const ref = link.dataset.orderRef || card?.dataset.reference || '';
     const anchor = card?.id ? `${SITE}/clothing/#${card.id}` : location.href.split('?')[0];
-    return { title, ref, url: anchor };
+    const limited = Number(card?.dataset.limited || 0);
+    return { title, ref, url: anchor, limited };
   }
 
   function message() {
@@ -92,7 +96,7 @@
       `Здравствуйте! Хочу заказать «${item.title}»${item.ref ? ` (${item.ref})` : ''}.`,
       `Цвет: ${d.get('color')}`,
       `Размер: ${d.get('size')}`,
-      `Количество: ${Math.max(1, parseInt(d.get('qty'), 10) || 1)}`,
+      `Количество: ${Math.min(item.limited || 999, Math.max(1, parseInt(d.get('qty'), 10) || 1))}`,
       `Принт: ${d.get('place')}`,
     ];
     const note = String(d.get('note') || '').trim();
@@ -123,14 +127,21 @@
       status.textContent = 'Открываем почту — письмо уже заполнено, осталось нажать «Отправить».';
       return;
     }
+    const tg = send.dataset.orderSend === 'tg';
+    const where = tg ? 'Telegram' : 'ВКонтакте';
     const copied = await copy(text);
-    window.open(VK_CHAT, '_blank', 'noopener');
+    window.open(tg ? TG_CHAT : VK_CHAT, '_blank', 'noopener');
     status.textContent = copied
-      ? 'Текст заявки скопирован. Вставьте его в сообщение во ВКонтакте и отправьте.'
-      : 'Откройте чат во ВКонтакте и перечислите выбранное: вещь, цвет, размер и количество.';
+      ? `Текст заявки скопирован. Вставьте его в сообщение в ${where} и отправьте.`
+      : `Откройте чат в ${where} и перечислите выбранное: вещь, цвет, размер и количество.`;
   });
 
   dialog.addEventListener('close', () => { opener?.focus(); });
+
+  form.querySelector('[name=qty]').addEventListener('change', (event) => {
+    const max = Number(event.target.max) || 999;
+    event.target.value = Math.min(max, Math.max(1, parseInt(event.target.value, 10) || 1));
+  });
 
   links.forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -142,6 +153,13 @@
       status.textContent = '';
       dialog.querySelector('[data-order-title]').textContent = item.title;
       dialog.querySelector('[data-order-ref]').textContent = item.ref ? `Код дизайна: ${item.ref}` : '';
+      const limitedNote = dialog.querySelector('[data-order-limited]');
+      const qty = form.querySelector('[name=qty]');
+      limitedNote.hidden = !item.limited;
+      limitedNote.textContent = item.limited === 1
+        ? 'Limited: всего 3 экземпляра в мире, для заказа остался один.'
+        : 'Limited: всего 3 экземпляра в мире — больше этот дизайн не печатается.';
+      qty.max = item.limited || 999;
       dialog.showModal();
     });
   });
