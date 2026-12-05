@@ -36,6 +36,7 @@ const tracks = [
   { title: "Последний круг", cover: "music/small/posledniy-krug-cover.webp", src: "audio/posledniy-krug.mp3" },
   { title: "#Руна на частоте", cover: "music/small/runa-na-chastote-cover.webp", src: "audio/runa-na-chastote.mp3" },
   { title: "Разные голоса", cover: "music/small/raznye-golosa-cover.webp", src: "audio/raznye-golosa.mp3" },
+  { title: "RE:GAME — Своя легенда", cover: "music/small/regame-svoya-legenda-cover.webp", src: "audio/regame-svoya-legenda.mp3" },
   { title: "Шествия", cover: "music/small/shestviya-cover.webp", src: "audio/shestviya.mp3" },
   { title: "Маска у цеха", cover: "music/small/maska-u-tsekha-cover.webp", src: "audio/maska-u-tsekha.mp3" },
   { title: "Пока помнят имена", cover: "music/small/poka-pomnyat-imena-cover.webp", src: "audio/poka-pomnyat-imena.mp3" },
@@ -340,7 +341,7 @@ function selectTrack(index, autoplay = true) {
   setStatus('Готов к прослушиванию');
   updatePlayerState();
   if ('mediaSession' in navigator && 'MediaMetadata' in window) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: '13 AI the Dark', album: currentIndex < 7 ? '#Dark Music' : currentIndex >= 11 ? '3 поколения' : 'Синглы', artwork: [{ src: cover.src }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: '13 AI the Dark', album: currentIndex < 7 ? '#Dark Music' : currentIndex >= 12 ? '3 поколения' : 'Синглы', artwork: [{ src: cover.src }] });
     try { navigator.mediaSession.setPositionState?.(); } catch {}
   }
   if (autoplay) playSelected();

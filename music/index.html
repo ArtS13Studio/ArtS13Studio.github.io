@@ -52,7 +52,7 @@
     <script src="../assets/northern-entry.js?v=20261119-6"></script>
   <link rel="stylesheet" href="../assets/player-dock.css?v=20261119-mobile1" />
     <script src="../assets/player-navigation.js?v=20261115-4" defer></script>
-    <script src="../assets/player.js?v=20261202-music2" defer></script>
+    <script src="../assets/player.js?v=20261205" defer></script>
   <link rel="stylesheet" href="../assets/studio-sales.css?v=20261202-sales4" />
 </head>
 <body>
@@ -90,8 +90,8 @@
 <p>Северная атмосфера, электричество города и истории, в которых узнаёшь себя. Выбирайте трек или слушайте всё подряд.</p>
 <div class="music-player-invite"><button type="button" class="button" data-player-show>Открыть плеер</button><p>Сверните плеер и продолжайте слушать.<br>Режим «Музыка на всём сайте» сохранит трек при переходах.</p></div></section>
 <!-- Быстрый переход к синглам и основному альбому. -->
-<nav aria-label="Разделы музыки" class="album-index"><a class="album-index-card" href="#album-dark-music"><span>13 AI the Dark</span><strong>#Dark Music</strong><small>Альбом · 7 треков</small></a><a class="album-index-card" href="#album-singles"><span>13 AI the Dark</span><strong>Синглы</strong><small>4 самостоятельных релиза</small></a><a class="album-index-card" href="#album-three-generations"><span>13 AI the Dark</span><strong>3 поколения</strong><small>Альбом · 6 треков</small></a></nav>
-<div class="music-search"><label for="track-search">Найти свою музыку</label><div><input autocomplete="off" id="track-search" placeholder="Название трека…" type="search"/><button data-search-clear="" type="button">Сбросить</button></div><p aria-live="polite" data-search-status="" role="status">17 треков можно слушать на сайте</p></div>
+<nav aria-label="Разделы музыки" class="album-index"><a class="album-index-card" href="#album-dark-music"><span>13 AI the Dark</span><strong>#Dark Music</strong><small>Альбом · 7 треков</small></a><a class="album-index-card" href="#album-singles"><span>13 AI the Dark</span><strong>Синглы</strong><small>5 самостоятельных релизов</small></a><a class="album-index-card" href="#album-three-generations"><span>13 AI the Dark</span><strong>3 поколения</strong><small>Альбом · 6 треков</small></a></nav>
+<div class="music-search"><label for="track-search">Найти свою музыку</label><div><input autocomplete="off" id="track-search" placeholder="Название трека…" type="search"/><button data-search-clear="" type="button">Сбросить</button></div><p aria-live="polite" data-search-status="" role="status">18 треков можно слушать на сайте</p></div>
 <!-- ВАЖНО: data-track-index у доступного трека совпадает с индексом в tracks из player.js. -->
 <section aria-label="Все треки 13 AI the Dark" class="music-library">
 <!-- Раздел 01: отдельные синглы. -->
@@ -160,6 +160,13 @@
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">Трек о людях с разными характерами и дорогами, которые сходятся в одной точке. Он продолжил коллаборацию, начатую четырьмя эксклюзивными футболками для пилотов команды.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-08-09">09.08.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio · Custom23</dd></div><div><dt>Коллаборация</dt><dd>Совместный проект с Custom23</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
+<article class="library-track" data-track-index="11" id="track-regame-svoya-legenda">
+<img alt="Обложка трека «RE:GAME — Своя легенда»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/regame-svoya-legenda-cover.webp" srcset="../assets/music/small/regame-svoya-legenda-cover.webp 512w, ../assets/music/medium/regame-svoya-legenda-cover.webp 768w, ../assets/music/regame-svoya-legenda-cover.webp 1000w" width="1000"/>
+<div class="library-track-copy">
+<span>05 · 13 AI the Dark</span><h2>RE:GAME — Своя легенда</h2><p class="library-track-mood">Сингл для RE:GAME.</p>
+<details class="track-story-details"><summary>О треке</summary><p class="library-track-story">Над облаками раскинулись мосты между башнями и портами. Куда идти дальше, герой песни выбирает сам.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-12-05">05.12.2026</time></dd></div><div><dt>Исполнитель</dt><dd>13 AI the Dark</dd></div><div><dt>Проект</dt><dd>RE:GAME</dd></div></dl></details></div>
+<button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
+</article>
 </div>
 </section>
 <!-- Раздел 02: основной альбом «3 поколения». -->
@@ -172,42 +179,42 @@
 <p>Шесть историй о разных традициях, памяти и людях, которые не спорят за право быть главными, а создают общее дело.</p>
 </header>
 <div class="music-library-grid album-track-grid">
-<article class="library-track" data-track-index="11">
+<article class="library-track" data-track-index="12">
 <img alt="Обложка трека «Шествия»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/shestviya-cover.webp" srcset="../assets/music/small/shestviya-cover.webp 512w, ../assets/music/medium/shestviya-cover.webp 768w, ../assets/music/shestviya-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>01 · альбом «3 поколения»</span><h2>Шествия</h2><p class="library-track-mood">Разные силы сходятся у порога старого цеха.</p>
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">Через современный город проходят три мифологических шествия, и каждое проверяет людей по-своему. Они пришли не ради войны, а чтобы увидеть, осталось ли в человеке что-то настоящее.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-08-18">18.08.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio</dd></div><div><dt>Статус</dt><dd>Опубликован</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
-<article class="library-track" data-track-index="12">
+<article class="library-track" data-track-index="13">
 <img alt="Обложка трека «Маска у цеха»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/maska-u-tsekha-cover.webp" srcset="../assets/music/small/maska-u-tsekha-cover.webp 512w, ../assets/music/medium/maska-u-tsekha-cover.webp 768w, ../assets/music/maska-u-tsekha-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>02 · альбом «3 поколения»</span><h2>Маска у цеха</h2><p class="library-track-mood">Чужое лицо, старый цех и то, что остаётся за маской.</p>
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">У мастерской появляется незнакомец с расколотой маской. Его не расспрашивают о прошлом — принимают по тому, что он делает рядом с другими.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-08-18">18.08.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio</dd></div><div><dt>Статус</dt><dd>Опубликован</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
-<article class="library-track" data-track-index="13">
+<article class="library-track" data-track-index="14">
 <img alt="Обложка трека «Пока помнят имена»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/poka-pomnyat-imena-cover.webp" srcset="../assets/music/small/poka-pomnyat-imena-cover.webp 512w, ../assets/music/medium/poka-pomnyat-imena-cover.webp 768w, ../assets/music/poka-pomnyat-imena-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>03 · альбом «3 поколения»</span><h2>Пока помнят имена</h2><p class="library-track-mood">Память о людях, оставивших своё имя в общей истории.</p>
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">В мастерской оставляют свободные места для тех, кто когда-то был рядом. Разные традиции говорят о памяти по-своему, но чувство остаётся одним.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-08-18">18.08.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio</dd></div><div><dt>Статус</dt><dd>Опубликован</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
-<article class="library-track" data-track-index="14">
+<article class="library-track" data-track-index="15">
 <img alt="Обложка трека «Стражи порога»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/strazhi-poroga-cover.webp" srcset="../assets/music/small/strazhi-poroga-cover.webp 512w, ../assets/music/medium/strazhi-poroga-cover.webp 768w, ../assets/music/strazhi-poroga-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>04 · альбом «3 поколения»</span><h2>Стражи порога</h2><p class="library-track-mood">Выбор начинается там, где заканчиваются чужие ответы.</p>
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">История о тех, кто не решает за человека, куда ему идти, но остаётся рядом в момент выбора. Порог здесь — не стена, а точка, после которой ответственность уже нельзя переложить.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-09-03">03.09.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio</dd></div><div><dt>Статус</dt><dd>Опубликован</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
-<article class="library-track" data-track-index="15">
+<article class="library-track" data-track-index="16">
 <img alt="Обложка трека «Лис, кицунэ и пука»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/lis-kitsune-i-puka-cover.webp" srcset="../assets/music/small/lis-kitsune-i-puka-cover.webp 512w, ../assets/music/medium/lis-kitsune-i-puka-cover.webp 768w, ../assets/music/lis-kitsune-i-puka-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>05 · альбом «3 поколения»</span><h2>#Лис, кицунэ и пука</h2><p class="library-track-mood">Три голоса, три пути и одна проверка.</p>
 <details class="track-story-details"><summary>О треке</summary><p class="library-track-story">Три хитрых голоса по-разному испытывают человека: один ведёт, второй путает следы, третий смеётся над уверенностью. Это история о том, как не потерять себя среди чужих подсказок.</p><dl class="library-track-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-09-01">01.09.2026</time></dd></div><div><dt>Участники</dt><dd>13 AI the Dark · ArtS13Studio</dd></div><div><dt>Статус</dt><dd>Опубликован</dd></div></dl></details></div>
 <button class="track-play-button library-play-button" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 </article>
-<article class="library-track" data-track-index="16">
+<article class="library-track" data-track-index="17">
 <img alt="Обложка трека «Кузница трёх знаков»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/kuznitsa-trekh-znakov-cover.webp" srcset="../assets/music/small/kuznitsa-trekh-znakov-cover.webp 512w, ../assets/music/medium/kuznitsa-trekh-znakov-cover.webp 768w, ../assets/music/kuznitsa-trekh-znakov-cover.webp 1000w" width="1000"/>
 <div class="library-track-copy">
 <span>06 · альбом «3 поколения»</span><h2>#Кузница трёх знаков</h2><p class="library-track-mood">Разные знаки оставляют след в одной вещи.</p>
@@ -225,6 +232,6 @@
       <div class="footer-legal"><p><strong>ИП Коробов Алексей Дмитриевич</strong></p><p>ИНН 682711999398<br />ОГРНИП 326680000048350</p><a class="service-inline-link" href="mailto:art13studio@vk.com">art13studio@vk.com</a></div>
     </footer>
 </main>
-<script defer="" src="../assets/music-library.js?v=20261110-info1"></script>
+<script defer="" src="../assets/music-library.js?v=20261205"></script>
 </body>
 </html>
