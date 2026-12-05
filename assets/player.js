@@ -25,6 +25,7 @@ const controlIcon = (name) => new URL(`controls/${name}.svg`, assetsBase).href;
 
 // Единый каталог доступных аудиофайлов. Будущие треки без готового MP3 сюда не добавлять.
 const tracks = [
+  { title: "RE:GAME — Своя легенда", cover: "music/small/regame-svoya-legenda-cover.webp", src: "audio/regame-svoya-legenda.mp3" },
   { title: "#Код ворона", cover: "music/small/kod-vorona-cover.webp", src: "audio/kod-vorona.mp3?v=20261110-info1" },
   { title: "До последнего света", cover: "music/small/do-poslednego-sveta-cover.webp", src: "audio/do-poslednego-sveta.mp3?v=20261110-info1" },
   { title: "С разных сторон", cover: "music/small/s-raznykh-storon-cover.webp", src: "audio/s-raznykh-storon.mp3?v=20261110-info1" },
@@ -36,7 +37,6 @@ const tracks = [
   { title: "Последний круг", cover: "music/small/posledniy-krug-cover.webp", src: "audio/posledniy-krug.mp3" },
   { title: "#Руна на частоте", cover: "music/small/runa-na-chastote-cover.webp", src: "audio/runa-na-chastote.mp3" },
   { title: "Разные голоса", cover: "music/small/raznye-golosa-cover.webp", src: "audio/raznye-golosa.mp3" },
-  { title: "RE:GAME — Своя легенда", cover: "music/small/regame-svoya-legenda-cover.webp", src: "audio/regame-svoya-legenda.mp3" },
   { title: "Шествия", cover: "music/small/shestviya-cover.webp", src: "audio/shestviya.mp3" },
   { title: "Маска у цеха", cover: "music/small/maska-u-tsekha-cover.webp", src: "audio/maska-u-tsekha.mp3" },
   { title: "Пока помнят имена", cover: "music/small/poka-pomnyat-imena-cover.webp", src: "audio/poka-pomnyat-imena.mp3" },
@@ -267,7 +267,7 @@ function updatePlayerState() {
   if(homeButton){
     const playing=currentIndex===0&&!audio.paused;
     homeButton.innerHTML=`<img class="track-play-button-icon" src="${controlIcon(playing?'pause':'play')}" alt="" /><span>${playing?'Пауза':'Слушать'}</span>`;
-    homeButton.setAttribute('aria-label',(playing?'Пауза':'Слушать')+': Код ворона');
+    homeButton.setAttribute('aria-label',(playing?'Пауза':'Слушать')+': '+tracks[0].title);
   }
   launcher.classList.toggle('is-playing',!audio.paused);
   launcher.querySelector('span').textContent=audio.paused?'Плеер':'Играет';
@@ -341,7 +341,7 @@ function selectTrack(index, autoplay = true) {
   setStatus('Готов к прослушиванию');
   updatePlayerState();
   if ('mediaSession' in navigator && 'MediaMetadata' in window) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: '13 AI the Dark', album: currentIndex < 7 ? '#Dark Music' : currentIndex >= 12 ? '3 поколения' : 'Синглы', artwork: [{ src: cover.src }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: '13 AI the Dark', album: currentIndex >= 12 ? '3 поколения' : currentIndex >= 1 && currentIndex <= 7 ? '#Dark Music' : 'Синглы', artwork: [{ src: cover.src }] });
     try { navigator.mediaSession.setPositionState?.(); } catch {}
   }
   if (autoplay) playSelected();

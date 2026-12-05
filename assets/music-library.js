@@ -20,5 +20,5 @@
   }
   input.addEventListener('input', search);
   document.querySelector('[data-search-clear]').addEventListener('click', () => { input.value = ''; search(); input.focus(); });
-  document.querySelectorAll('.album-index a').forEach(link => link.addEventListener('click', () => { input.value = ''; search(); }));
+  document.querySelectorAll('.album-index a, .music-library a[href^="#"]').forEach(link => link.addEventListener('click', () => { input.value = ''; search(); }));
 })();
