@@ -1,6 +1,6 @@
 /* Живые плашки альбомов на странице музыки (между фоном-обложкой и текстом).
    #Dark Music — всё время летят пепел и чёрно-золотые угольки.
-   Синглы — при наведении плавно проступают помехи.
+   Синглы — без анимации.
    3 поколения — всё время, как дуновение ветра, из правого верхнего угла в левый нижний плывут зелёные частички.
    Анимация идёт, только пока плашка видна на экране; при «уменьшении движения» её нет. */
 (() => {
@@ -38,23 +38,6 @@
         c.fillStyle = `rgba(128,168,112,${p.a})`; c.shadowColor = 'rgba(140,190,120,.55)'; c.shadowBlur = p.r > 1.6 ? 5 : 0;
         c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
         return p.x > -8 && p.y < 9999;
-      },
-    },
-    // Помехи: только при наведении. Полосы сдвига, зерно и медленная бегущая полоса развёртки.
-    '#album-singles': {
-      hoverOnly: true,
-      frame(c, W, H, t) {
-        for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '220,235,245' : '20,26,32'},${rnd(.05, .22)})`; c.fillRect(rnd(0, W), rnd(0, H), 1.4, 1.4); }
-        const n = 2 + (Math.random() * 4 | 0);
-        for (let i = 0; i < n; i++) {
-          const y = rnd(0, H), h = rnd(1, 7);
-          c.fillStyle = Math.random() < .5 ? `rgba(32,184,255,${rnd(.08, .22)})` : `rgba(237,9,40,${rnd(.08, .2)})`;
-          c.fillRect(rnd(-20, 10), y, W + 30, h);
-        }
-        const bandY = (t * .06) % (H + 60) - 30;
-        const g = c.createLinearGradient(0, bandY - 18, 0, bandY + 18);
-        g.addColorStop(0, 'rgba(200,225,240,0)'); g.addColorStop(.5, 'rgba(200,225,240,.09)'); g.addColorStop(1, 'rgba(200,225,240,0)');
-        c.fillStyle = g; c.fillRect(0, bandY - 18, W, 36);
       },
     },
   };
