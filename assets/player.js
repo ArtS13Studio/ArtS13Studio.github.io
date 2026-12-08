@@ -25,7 +25,7 @@ const controlIcon = (name) => new URL(`controls/${name}.svg`, assetsBase).href;
 
 // Единый каталог доступных аудиофайлов. Будущие треки без готового MP3 сюда не добавлять.
 const tracks = [
-  { title: "#Old Norse — Один народ", cover: "music/small/old-norse-odin-narod-player.webp", src: "audio/old-norse-odin-narod.mp3" },
+  { title: "#Old Norse — Один народ", cover: "music/small/old-norse-odin-narod-player.webp?v=square", src: "audio/old-norse-odin-narod.mp3?v=square" },
   { title: "#Код ворона", cover: "music/small/kod-vorona-cover.webp", src: "audio/kod-vorona.mp3?v=20261110-info1" },
   { title: "До последнего света", cover: "music/small/do-poslednego-sveta-cover.webp", src: "audio/do-poslednego-sveta.mp3?v=20261110-info1" },
   { title: "С разных сторон", cover: "music/small/s-raznykh-storon-cover.webp", src: "audio/s-raznykh-storon.mp3?v=20261110-info1" },
