@@ -54,7 +54,7 @@
     <script src="../assets/player-navigation.js?v=20261115-4" defer></script>
     <script src="../assets/player.js?v=20261208-alignment" defer></script>
   <link rel="stylesheet" href="../assets/studio-sales.css?v=20261202-sales4" />
-  <link rel="stylesheet" href="../assets/old-norse-pair.css" />
+  <link rel="stylesheet" href="../assets/release-duel.css?v=20261208-duel1" />
   <link rel="stylesheet" href="../assets/music-controls.css?v=20261208-alignment" />
 </head>
 <body class="music-controls">
@@ -96,50 +96,34 @@
 <div class="music-search"><label for="track-search">Найти свою музыку</label><div><input autocomplete="off" id="track-search" placeholder="Название трека…" type="search"/><button data-search-clear="" type="button">Сбросить</button></div><p aria-live="polite" data-search-status="" role="status">20 треков можно слушать на сайте</p></div>
 <!-- ВАЖНО: data-track-index у доступного трека совпадает с индексом в tracks из player.js. -->
 <section aria-label="Все треки 13 AI the Dark" class="music-library">
-<div class="old-norse-pair">
-<article class="featured-release" data-track-index="0" id="track-old-norse-odin-narod">
-<div class="featured-release-cover-wrap">
-<img alt="Обложка трека «#Old Norse — Один народ»" class="featured-release-cover" decoding="async" height="1000" sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 900px) 300px, 420px" src="../assets/music/small/old-norse-odin-narod-cover.webp?v=square" srcset="../assets/music/small/old-norse-odin-narod-cover.webp?v=square 512w, ../assets/music/medium/old-norse-odin-narod-cover.webp?v=square 768w, ../assets/music/old-norse-odin-narod-cover.webp?v=square 1000w" width="1000"/>
-
-</div>
-<div class="featured-release-copy">
-<p class="release-kicker">13 AI the Dark · сингл</p>
-<h2>#Old Norse <span class="featured-title-name">— Один народ</span></h2>
-<p class="featured-release-lead">«Много голосов, одна песня» — так звучит припев по-русски.</p>
-<p class="featured-release-story">Мать подаёт хлеб и соль. Бабушка поёт старую песню, а ребёнок уже знает каждое слово. Весной река уносит мост. Сестра приносит верёвку, отец рубит дерево, брат несёт его к реке. Вскоре под ногами танцующих детей снова гремят доски. Когда бабушка умолкает, ребёнок продолжает петь, и с другого берега ему отвечает голос.</p>
-<dl class="featured-release-meta"><div><dt>Дата выхода</dt><dd><time datetime="2026-12-08">08.12.2026</time></dd></div><div><dt>Исполнитель</dt><dd>13 AI the Dark</dd></div><div><dt>Язык песни</dt><dd>Древнескандинавский</dd></div></dl>
-<div class="featured-release-actions">
-<button class="track-play-button featured-release-play" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
-<a class="release-link" href="#album-singles">Другие синглы</a>
-<a class="release-link pair-jump" href="#track-old-norse-rodnya">К антирелизу</a>
-</div>
-</div>
-<div class="featured-release-stitch" aria-hidden="true">
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
-  <span>—</span>
+<!-- Релиз и антирелиз: две сцены в одном блоке. «Антирелиз» сжигает сцену, «Вернуться к релизу» — замораживает.
+     Логика — assets/release-duel.js, стили — assets/release-duel.css. data-track-index совпадает с индексом в player.js. -->
+<section class="release-duel" data-duel aria-label="Новый релиз и антирелиз">
+<canvas class="duel-gl" data-duel-gl aria-hidden="true"></canvas>
+<canvas class="duel-fx" data-duel-fx aria-hidden="true"></canvas>
+<article class="duel-scene duel-release" data-scene="release" data-track-index="0" id="track-old-norse-odin-narod" data-bg="../assets/release/bg-release.webp" data-bg-tall="../assets/release/bg-release-tall.webp" data-cover-src="../assets/music/medium/old-norse-odin-narod-cover.webp">
+<div class="duel-cover" data-cover-slot><img alt="Обложка трека «#Old Norse — Один народ»" decoding="async" height="768" src="../assets/music/medium/old-norse-odin-narod-cover.webp" width="768"/></div>
+<div class="duel-copy">
+<p class="duel-kicker">Новый релиз · 13 AI the Dark</p>
+<h2><small>#Old Norse —</small>Один народ</h2>
+<p class="duel-lead">«Много голосов, одна песня» — так звучит припев по-русски.</p>
+<details class="duel-story"><summary>О треке</summary><p>Мать подаёт хлеб и соль. Бабушка поёт старую песню, а ребёнок уже знает каждое слово. Весной река уносит мост. Сестра приносит верёвку, отец рубит дерево, брат несёт его к реке. Вскоре под ногами танцующих детей снова гремят доски. Когда бабушка умолкает, ребёнок продолжает петь, и с другого берега ему отвечает голос.</p><dl><div><dt>Дата выхода</dt><dd><time datetime="2026-12-08">08.12.2026</time></dd></div><div><dt>Исполнитель</dt><dd>13 AI the Dark</dd></div><div><dt>Язык песни</dt><dd>Древнескандинавский</dd></div></dl></details>
+<div class="duel-actions"><button class="track-play-button duel-play" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button><button class="duel-btn duel-to-anti" data-duel-go="anti" type="button"><span>Антирелиз</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button></div>
+<p class="duel-hint">У релиза есть обратная сторона. Не для всех.</p>
 </div>
 </article>
-<article class="library-track rodnya-card" data-track-index="19" id="track-old-norse-rodnya">
-  <img class="library-cover" src="../assets/music/small/old-norse-rodnya-cover.webp" srcset="../assets/music/small/old-norse-rodnya-cover.webp 512w, ../assets/music/medium/old-norse-rodnya-cover.webp 768w, ../assets/music/old-norse-rodnya-cover.webp 1000w" sizes="(max-width: 999px) 140px, 360px" width="1000" height="1000" decoding="async" alt="Обложка «Своим богам я родня»"/>
-  <div class="library-track-copy">
-    <span>13 AI the Dark · Антирелиз</span>
-    <h2>#Old Norse — Своим богам я родня</h2>
-    <p class="track-duration">3:22</p>
-  </div>
-  <button class="track-play-button library-play-button" data-track-play="" type="button"><img class="track-play-button-icon" src="../assets/controls/play.svg" alt="" aria-hidden="true"/><span class="track-play-button-label">Слушать</span></button>
-</article>
+<article class="duel-scene duel-anti" data-scene="anti" data-track-index="19" id="track-old-norse-rodnya" data-bg="../assets/release/bg-anti.webp" data-bg-tall="../assets/release/bg-anti-tall.webp" data-cover-src="../assets/music/medium/old-norse-rodnya-cover.webp">
+<div class="duel-cover" data-cover-slot><img alt="Обложка трека «#Old Norse — Своим богам я родня»" decoding="async" height="768" src="../assets/music/medium/old-norse-rodnya-cover.webp" width="768"/></div>
+<div class="duel-copy">
+<span class="duel-stamp" aria-hidden="true"><span>Не для всех</span></span>
+<p class="duel-kicker">Антирелиз · 13 AI the Dark</p>
+<h2><small>#Old Norse —</small>Своим богам я родня</h2>
+<p class="duel-lead">Обратная сторона релиза: громко, жёстко и только за своё. <span class="track-duration">3:22</span></p>
+<div class="duel-actions"><button class="track-play-button duel-play" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button><button class="duel-btn duel-to-release" data-duel-go="release" type="button">Вернуться к релизу</button></div>
+<p class="duel-hint">Огонь и лёд — две стороны одного релиза.</p>
 </div>
+</article>
+</section>
 <section aria-labelledby="album-dark-music-title" class="album-section" id="album-dark-music"><header class="album-section-header"><div><p class="eyebrow">13 AI the Dark · альбом</p><h2 id="album-dark-music-title">#Dark Music</h2></div><p>Семь треков. Холодный свет, городские тени и свои люди рядом.</p></header><div class="music-library-grid" id="dark-music-grid">
 <article class="library-track" data-track-index="1" id="release-kod-vorona">
 <img alt="Обложка трека «#Код ворона»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/kod-vorona-cover.webp" srcset="../assets/music/small/kod-vorona-cover.webp 512w, ../assets/music/medium/kod-vorona-cover.webp 768w, ../assets/music/kod-vorona-cover.webp 1000w" width="1000"/>
@@ -269,5 +253,6 @@
     </footer>
 </main>
 <script defer="" src="../assets/music-library.js?v=20261205-feature"></script>
+<script defer src="../assets/release-duel.js?v=20261208-duel1"></script>
 </body>
 </html>
