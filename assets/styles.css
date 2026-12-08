@@ -516,13 +516,44 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
 .featured-release-meta dd { margin: 0; color: var(--steel); font-size: 12px; }
 .featured-release-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
 .featured-release-play { min-width: 190px; }
-.featured-release-stitch { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 0; color: var(--muted); }
-.featured-release-stitch > span { font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl; }
-.featured-release-stitch i { position: relative; width: 1px; flex: 1; margin: 16px 0; background: repeating-linear-gradient(to bottom, var(--release-red) 0 8px, transparent 8px 16px); }
-.featured-release-stitch i::before, .featured-release-stitch i::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; border: 1px solid var(--release-red); transform: translateX(-50%) rotate(45deg); }
-.featured-release-stitch i::before { top: 0; }
-.featured-release-stitch i::after { bottom: 0; }
-.featured-release-stitch b { color: rgba(244, 241, 235, .2); font-family: Georgia, serif; font-size: 36px; font-weight: 400; }
+.featured-release-stitch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: #c85652;
+}
+.release-stitch-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+.release-stitch-rune {
+  flex: none;
+  width: 21px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.release-stitch-dashes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  font: 400 21px/1 "Caesar Dressing Cyrillic", serif;
+}
+.featured-release-stitch b {
+  color: #91827c;
+  font: 400 25px/1 "Caesar Dressing Cyrillic", serif;
+}
 .playback-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; padding: 16px 18px; border: 1px solid var(--line); background: rgba(13, 17, 21, .84); }
 .playback-mode-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .playback-mode-button { min-height: 42px; padding: 9px 15px; border: 1px solid rgba(184, 199, 211, .22); background: #0a0d10; color: var(--steel); font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
