@@ -21,7 +21,16 @@ try {
 // и на главной, и во вложенной папке music/.
 const playerScript = document.currentScript;
 const assetsBase = new URL("./", playerScript?.src ?? window.location.href);
+// The persistent audio dock belongs to the page where the visitor first started listening.
+if (!document.body.classList.contains("music-controls")) {
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = new URL("music-controls.css?v=20261208-forged", assetsBase).href;
+  document.head.append(stylesheet);
+  document.body.classList.add("music-controls");
+}
 const controlIcon = (name) => new URL(`controls/${name}.svg`, assetsBase).href;
+const transportIcon = (name) => controlIcon(`transport/${name}`);
 
 // Единый каталог доступных аудиофайлов. Будущие треки без готового MP3 сюда не добавлять.
 const tracks = [
@@ -44,6 +53,7 @@ const tracks = [
   { title: "#Стражи порога", cover: "music/small/strazhi-poroga-cover.webp", src: "audio/strazhi-poroga.mp3" },
   { title: "#Лис, кицунэ и пука", cover: "music/small/lis-kitsune-i-puka-cover.webp", src: "audio/lis-kitsune-i-puka.mp3" },
   { title: "#Кузница трёх знаков", cover: "music/small/kuznitsa-trekh-znakov-cover.webp", src: "audio/kuznitsa-trekh-znakov.mp3" },
+  { title: "#Old Norse — Своим богам я родня", cover: "music/small/old-norse-rodnya-cover.webp", src: "audio/old-norse-rodnya.mp3" },
 ];
 
 // Одна общая панель, первоначально свёрнутая, на каждой странице сайта.
@@ -60,9 +70,9 @@ document.body.insertAdjacentHTML("beforeend", `
         <div><span data-player-status role="status" aria-live="polite">Готов к прослушиванию</span><strong data-player-title></strong></div>
       </div>
       <div class="global-player-transport">
-        <button type="button" data-player-previous aria-label="Предыдущий трек" title="Предыдущий трек"><img class="global-player-control-icon" src="${controlIcon("previous")}" alt="" aria-hidden="true" /></button>
-        <button class="global-player-main-button" type="button" data-player-toggle aria-label="Воспроизвести" title="Воспроизвести"><img class="global-player-control-icon" data-player-main-icon src="${controlIcon("play")}" alt="" aria-hidden="true" /></button>
-        <button type="button" data-player-next aria-label="Следующий трек" title="Следующий трек"><img class="global-player-control-icon" src="${controlIcon("next")}" alt="" aria-hidden="true" /></button>
+        <button type="button" data-player-previous aria-label="Предыдущий трек" title="Предыдущий трек"><img class="global-player-control-icon" src="${transportIcon("previous")}" alt="" aria-hidden="true" /></button>
+        <button class="global-player-main-button" type="button" data-player-toggle aria-label="Воспроизвести" title="Воспроизвести"><img class="global-player-control-icon" data-player-main-icon src="${transportIcon("play")}" alt="" aria-hidden="true" /></button>
+        <button type="button" data-player-next aria-label="Следующий трек" title="Следующий трек"><img class="global-player-control-icon" src="${transportIcon("next")}" alt="" aria-hidden="true" /></button>
       </div>
       <div class="global-player-options">
         <div class="global-player-modes" role="group" aria-label="Режим воспроизведения">
@@ -70,7 +80,7 @@ document.body.insertAdjacentHTML("beforeend", `
           <button class="player-mode-button is-active" type="button" data-player-mode="sequential" aria-label="Слушать все треки подряд" aria-pressed="true" title="Слушать всё подряд"><span class="player-mode-icon player-mode-icon-list" aria-hidden="true">≡</span><span class="player-mode-label">Подряд</span></button>
         </div>
         <div class="global-player-volume">
-          <button type="button" data-player-mute aria-label="Выключить звук" title="Выключить звук"><span data-player-volume-icon aria-hidden="true">◖))</span></button>
+          <button type="button" data-player-mute aria-label="Выключить звук" title="Выключить звук"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path data-player-volume-icon /></svg></button>
           <input data-player-volume type="range" min="0" max="100" step="1" value="100" aria-label="Громкость" />
           <output data-player-volume-value aria-live="polite">100%</output>
         </div>
@@ -181,7 +191,6 @@ document.querySelector('[data-player-collapse]').addEventListener('click',()=>se
 continuousButton.addEventListener('click',()=>{
   continuous=!continuous;navigation.setEnabled(continuous);
   continuousButton.setAttribute('aria-pressed',String(continuous));
-  continuousButton.textContent=continuous?'Музыка на всём сайте: вкл.':'Музыка на всём сайте';
   document.querySelector('[data-player-continuous-status]').textContent=continuous?'Трек продолжится в любом разделе':'При переходе музыка остановится';
   if(continuous&&audio.paused)playSelected();
 });
@@ -276,7 +285,7 @@ function updatePlayerState() {
   document.querySelector('[data-player-mini-title]').textContent=tracks[currentIndex].title;
   const playing = !audio.paused;
   if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
-  toggleIcon.src = controlIcon(playing ? "pause" : "play");
+  toggleIcon.src = transportIcon(playing ? "pause" : "play");
   toggle.setAttribute("aria-label", playing ? "Пауза" : "Воспроизвести");
   toggle.setAttribute("title", playing ? "Пауза" : "Воспроизвести");
   updateTrackCards();
@@ -308,6 +317,7 @@ function updatePosition() {
   progress.max = String(length);
   progress.disabled = length <= 0;
   progress.value = String(length ? Math.min(audio.currentTime, length) : 0);
+  progress.style.setProperty('--played', (length ? Number(progress.value) / length * 100 : 0) + '%');
   currentTime.textContent = formatTime(audio.currentTime);
   duration.textContent = formatTime(length);
   progress.setAttribute('aria-valuetext', `${formatTime(audio.currentTime)} из ${formatTime(length)}`);
@@ -363,8 +373,11 @@ function setPlaybackMode(selectedMode) {
 function updateVolumeState() {
   const percent = Math.round(playerVolume * 100);
   volume.value = String(percent);
+  volume.style.setProperty('--played', percent + '%');
   volumeValue.textContent = percent + "%";
-  volumeIcon.textContent = playerVolume === 0 ? "×))" : playerVolume < 0.5 ? "◖)" : "◖))";
+  const nearWave = 'M15 9q2.5 3 0 6';
+  const farWave = playerVolume < 0.5 ? '' : ' M18 6q5 6 0 12';
+  volumeIcon.setAttribute('d', playerVolume === 0 ? 'M16 9l5 6m0-6-5 6' : nearWave + farWave);
   mute.setAttribute("aria-label", playerVolume === 0 ? "Включить звук" : "Выключить звук");
   mute.setAttribute("title", playerVolume === 0 ? "Включить звук" : "Выключить звук");
   mute.classList.toggle("is-muted", playerVolume === 0);

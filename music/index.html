@@ -52,10 +52,12 @@
     <script src="../assets/northern-entry.js?v=20261119-6"></script>
   <link rel="stylesheet" href="../assets/player-dock.css?v=20261208-controls" />
     <script src="../assets/player-navigation.js?v=20261115-4" defer></script>
-    <script src="../assets/player.js?v=20261208-square" defer></script>
+    <script src="../assets/player.js?v=20261208-rodnya-forged" defer></script>
   <link rel="stylesheet" href="../assets/studio-sales.css?v=20261202-sales4" />
+  <link rel="stylesheet" href="../assets/old-norse-pair.css" />
+  <link rel="stylesheet" href="../assets/music-controls.css?v=20261208-forged" />
 </head>
-<body>
+<body class="music-controls">
 <a class="studio-skip-link" href="#main-content">К содержимому</a>
 <main class="music-page" id="main-content">
 
@@ -91,9 +93,10 @@
 <div class="music-player-invite"><button type="button" class="button" data-player-show>Открыть плеер</button><p>Сверните плеер и продолжайте слушать.<br>Режим «Музыка на всём сайте» сохранит трек при переходах.</p></div></section>
 <!-- Быстрый переход к синглам и основному альбому. -->
 <nav aria-label="Разделы музыки" class="album-index"><a class="album-index-card" href="#album-dark-music"><span>13 AI the Dark</span><strong>#Dark Music</strong><small>Альбом · 7 треков</small></a><a class="album-index-card" href="#album-singles"><span>13 AI the Dark</span><strong>Синглы</strong><small>6 самостоятельных релизов</small></a><a class="album-index-card" href="#album-three-generations"><span>13 AI the Dark</span><strong>3 поколения</strong><small>Альбом · 6 треков</small></a></nav>
-<div class="music-search"><label for="track-search">Найти свою музыку</label><div><input autocomplete="off" id="track-search" placeholder="Название трека…" type="search"/><button data-search-clear="" type="button">Сбросить</button></div><p aria-live="polite" data-search-status="" role="status">19 треков можно слушать на сайте</p></div>
+<div class="music-search"><label for="track-search">Найти свою музыку</label><div><input autocomplete="off" id="track-search" placeholder="Название трека…" type="search"/><button data-search-clear="" type="button">Сбросить</button></div><p aria-live="polite" data-search-status="" role="status">20 треков можно слушать на сайте</p></div>
 <!-- ВАЖНО: data-track-index у доступного трека совпадает с индексом в tracks из player.js. -->
 <section aria-label="Все треки 13 AI the Dark" class="music-library">
+<div class="old-norse-pair">
 <article class="featured-release" data-track-index="0" id="track-old-norse-odin-narod">
 <div class="featured-release-cover-wrap">
 <img alt="Обложка трека «#Old Norse — Один народ»" class="featured-release-cover" decoding="async" height="1000" sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 900px) 300px, 420px" src="../assets/music/small/old-norse-odin-narod-cover.webp?v=square" srcset="../assets/music/small/old-norse-odin-narod-cover.webp?v=square 512w, ../assets/music/medium/old-norse-odin-narod-cover.webp?v=square 768w, ../assets/music/old-norse-odin-narod-cover.webp?v=square 1000w" width="1000"/>
@@ -108,6 +111,7 @@
 <div class="featured-release-actions">
 <button class="track-play-button featured-release-play" data-track-play="" type="button"><img alt="" aria-hidden="true" class="track-play-button-icon" src="../assets/controls/play.svg"/><span class="track-play-button-label">Слушать</span></button>
 <a class="release-link" href="#album-singles">Другие синглы</a>
+<a class="release-link pair-jump" href="#track-old-norse-rodnya">К антирелизу</a>
 </div>
 </div>
 <div class="featured-release-stitch" aria-hidden="true">
@@ -126,6 +130,16 @@
   <span>—</span>
 </div>
 </article>
+<article class="library-track rodnya-card" data-track-index="19" id="track-old-norse-rodnya">
+  <img class="library-cover" src="../assets/music/small/old-norse-rodnya-cover.webp" srcset="../assets/music/small/old-norse-rodnya-cover.webp 512w, ../assets/music/medium/old-norse-rodnya-cover.webp 768w, ../assets/music/old-norse-rodnya-cover.webp 1000w" sizes="(max-width: 999px) 140px, 360px" width="1000" height="1000" decoding="async" alt="Обложка «Своим богам я родня»"/>
+  <div class="library-track-copy">
+    <span>13 AI the Dark · Антирелиз</span>
+    <h2>#Old Norse — Своим богам я родня</h2>
+    <p class="track-duration">3:22</p>
+  </div>
+  <button class="track-play-button library-play-button" data-track-play="" type="button"><img class="track-play-button-icon" src="../assets/controls/play.svg" alt="" aria-hidden="true"/><span class="track-play-button-label">Слушать</span></button>
+</article>
+</div>
 <section aria-labelledby="album-dark-music-title" class="album-section" id="album-dark-music"><header class="album-section-header"><div><p class="eyebrow">13 AI the Dark · альбом</p><h2 id="album-dark-music-title">#Dark Music</h2></div><p>Семь треков. Холодный свет, городские тени и свои люди рядом.</p></header><div class="music-library-grid" id="dark-music-grid">
 <article class="library-track" data-track-index="1" id="release-kod-vorona">
 <img alt="Обложка трека «#Код ворона»" class="library-cover" decoding="async" height="1000" loading="lazy" sizes="(max-width: 560px) calc(100vw - 44px), 260px" src="../assets/music/small/kod-vorona-cover.webp" srcset="../assets/music/small/kod-vorona-cover.webp 512w, ../assets/music/medium/kod-vorona-cover.webp 768w, ../assets/music/kod-vorona-cover.webp 1000w" width="1000"/>
