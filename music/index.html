@@ -26,7 +26,7 @@
 <meta content="https://arts13studio.github.io/assets/music/old-norse-odin-narod-cover.webp?v=square" name="twitter:image"/>
 <link href="../assets/favicon.svg" rel="icon"/>
 <link as="font" crossorigin="" href="../assets/fonts/CaesarDressingCyrillic.woff2" rel="preload" type="font/woff2"/>
-<link href="../assets/styles.css?v=20261208-runes" rel="stylesheet"/>
+<link href="../assets/styles.css?v=20261208-chalk" rel="stylesheet"/>
 <link href="../assets/studio-navigation.css?v=20261111-nav1" rel="stylesheet"/>
 <script defer="" src="../assets/studio-navigation.js?v=20261115-4"></script>
 <script type="application/ld+json">
@@ -112,7 +112,20 @@
 </div>
 <div class="featured-release-stitch" aria-hidden="true">
   <span class="release-stitch-label">Old Norse</span>
-  <svg class="release-stitch-rune" viewBox="0 0 24 28" focusable="false"><path d="M12 24V4 M4.5 7.5 12 15l7.5-7.5"/></svg>
+  <svg class="release-stitch-rune" viewBox="0 0 32 40" focusable="false">
+    <defs>
+      <filter id="release-chalk" x="-10%" y="-8%" width="120%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".85 .62" numOctaves="2" seed="13" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5.4 0 0 0 -1.75" result="pigment"/>
+        <feComposite in="SourceGraphic" in2="pigment" operator="in"/>
+      </filter>
+    </defs>
+    <g filter="url(#release-chalk)">
+      <path d="M15.5 2.5l2.2 1.1-.4 9.5.3 7.3-.6 8.7.1 7.8-2.7.9.4-10-.6-8.8.8-9.2z"/>
+      <path d="M3.3 9.1l1.5-.6 5.2 5.2 6.1 5.7 5.2-5.8 6.1-6.1 1.7.8-4.9 6.7-7.9 8.6-7.2-7.3-5.7-6.1z"/>
+      <path class="chalk-grain" d="M17.9 5l-.3 6.3m-.1 15.1-.3 7.8M4.6 8.2l4.3 4.1m13.5.8 4.6-5.3"/>
+    </g>
+  </svg>
   <div class="release-stitch-dashes">
     <span>—</span>
     <span>—</span>
@@ -128,7 +141,15 @@
     <span>—</span>
     <span>—</span>
   </div>
-  <svg class="release-stitch-rune" viewBox="0 0 24 28" focusable="false"><path d="M5 24V4l14 14 M19 24V4L5 18"/></svg>
+  <svg class="release-stitch-rune" viewBox="0 0 32 40" focusable="false">
+    <g filter="url(#release-chalk)">
+      <path d="M5.2 3.8l1.8-1 1.2 4.1-.2 8.8.5 10-.4 10.1-2.5.9.1-9.5-.7-6.8.4-9.6z"/>
+      <path d="M24.2 4.1l1.8-1 1.1 2.9-.5 9.1.4 9.3-.6 11.6-2.2.9.1-11.9-.3-7.8z"/>
+      <path d="M6.8 4l2.1.8 9.2 9.9 8 8.2-1.4 2.4-7.7-7.8-5.7-6.2-5-5.2z"/>
+      <path d="M25.1 4.7l1.2 1.1-3.1 4-6.6 7.5-8.4 8.1-1.2-1.6 7.3-8.6 5.1-5.3z"/>
+      <path class="chalk-grain" d="M4.5 9.4l.2 7.6m.4 11.2-.3 5.9M9.3 6.2l5.2 5.8m6.8 8.4 3.1 3.4m2.8 4.3-.4 5.8"/>
+    </g>
+  </svg>
   <b>13</b>
 </div>
 </article>

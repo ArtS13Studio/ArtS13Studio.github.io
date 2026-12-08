@@ -481,26 +481,21 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
 .album-title-note { margin: 12px 0 0; color: var(--accent-blue); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .featured-release {
   --release-red: #d4313e;
+  --release-rule: linear-gradient(90deg, #75614a77, #a5866047 42%, #67574544);
   position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(260px, min(32%, 420px)) minmax(0, 1fr) 52px;
+  grid-template-columns: minmax(230px, min(31%, 410px)) minmax(0, 1fr) 40px;
   align-items: stretch;
-  gap: clamp(24px, 3vw, 42px);
-  margin: 0 clamp(-38px, -2.7vw, -10px) 48px;
-  padding: 28px;
+  gap: clamp(18px, 2.2vw, 34px);
+  margin: 0 0 48px;
+  padding: clamp(24px, 2.5vw, 36px);
+  padding-right: clamp(36px, 4vw, 60px);
+  background:
+    var(--release-rule) center top / calc(100% - 32px) 1px no-repeat,
+    var(--release-rule) center bottom / calc(100% - 32px) 1px no-repeat,
+    linear-gradient(110deg, #111e20e8, #10171bf5 52%, #1b1819ee),
+    #11191c url("player-background.jpg") center / cover no-repeat;
   scroll-margin-top: 28px;
-}
-.featured-release::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -12px 0;
-  pointer-events: none;
-  background: linear-gradient(110deg, #0b1118e8, #100e17f5 56%, #081219ed), url("player-background.jpg") center / cover;
-  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent),
-              linear-gradient(to bottom, transparent, black 32px, black calc(100% - 32px), transparent);
-  mask-composite: intersect;
 }
 .featured-release-cover-wrap { position: relative; width: 100%; min-width: 0; align-self: center; aspect-ratio: 1; overflow: hidden; }
 .featured-release-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -534,13 +529,15 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
 }
 .release-stitch-rune {
   flex: none;
-  width: 21px;
-  height: 25px;
+  width: 30px;
+  height: 36px;
+  fill: #d47460;
+}
+.release-stitch-rune .chalk-grain {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke: #f0ad90;
+  stroke-width: .65;
+  stroke-linecap: round;
 }
 .release-stitch-dashes {
   flex: 1;
@@ -549,6 +546,13 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
   justify-content: space-evenly;
   align-items: center;
   font: 400 21px/1 "Caesar Dressing Cyrillic", serif;
+}
+.release-stitch-dashes > span {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  transform: rotate(90deg);
 }
 .featured-release-stitch b {
   color: #91827c;
@@ -799,7 +803,7 @@ footer { display: grid; grid-template-columns: 1fr auto auto; align-items: cente
   .album-index-card small { justify-self: start; white-space: normal; }
   .album-section-header h2 { font-size: 44px; }
   .library-track { display: flex; }
-  .featured-release { display: flex; flex-direction: column; gap: 22px; padding: 15px; }
+  .featured-release { display: flex; flex-direction: column; gap: 22px; margin-inline: -6px; padding: 16px; }
   .featured-release-cover-wrap { width: 100%; }
   .featured-release-copy { padding: 0 4px 6px; }
   .featured-release-copy h2 { font-size: 58px; }
@@ -813,7 +817,7 @@ footer { display: grid; grid-template-columns: 1fr auto auto; align-items: cente
 }
 
 @media (max-width: 360px) {
-  .featured-release { padding-inline: 5px; }
+  .featured-release { margin-inline: -14px; padding-inline: 10px; }
   .featured-release-copy { padding-inline: 0; }
 }
 
