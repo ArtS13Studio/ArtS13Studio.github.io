@@ -10,14 +10,13 @@
 .clothing-hero-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .clothing-hero--lookbook::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(4, 7, 11, .32), transparent 65%), linear-gradient(0deg, #07090b, transparent 18%); pointer-events: none; }
 .clothing-hero--lookbook .clothing-hero-copy { max-width: 43%; }
-.clothing-hero--lookbook .clothing-hero-copy::before { display: none; }
 .clothing-page .clothing-hero h1 { font-size: clamp(48px, 5.8vw, 108px); line-height: 1.1; margin: 20px 0 24px; letter-spacing: -.02em; }
 .clothing-hero-intro { font-size: clamp(15px, 1.35vw, 22px); color: #b7c3cc; margin: 0 0 30px; }
 .lookbook-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; padding: 15px 0; border-block: 1px solid rgba(184, 199, 211, .25); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .lookbook-link span { color: var(--accent-blue); font-size: 20px; }
 .clothing-hero-caption { position: absolute; bottom: 35px; right: 6vw; color: #9cabb8; text-transform: uppercase; letter-spacing: .2em; font-size: 10px; }
 .lookbook-divider { width: min(640px, 72%); margin: 44px auto 0; display: flex; align-items: center; justify-content: center; gap: 20px; color: #6d7d94; }
-.lookbook-divider i { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #614783); }
+.lookbook-divider i { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #56606a); }
 .lookbook-divider i:last-child { transform: rotate(180deg); }
 .lookbook-divider b { font-family: "Caesar Dressing Cyrillic", serif; font-size: 26px; font-weight: 400; }
 .clothing-lookbook, .clothing-stories, .clothing-page .limited-collection { max-width: 1600px; margin: 0 auto; padding: 76px 6vw; }
@@ -59,7 +58,6 @@
 .clothing-page .limited-card-media img { object-fit: contain; filter: none; transform: none; }
 .clothing-card-open { position: absolute; bottom: 12px; right: 12px; padding: 9px 12px; background: rgba(7, 10, 15, .88); color: #dce5ed; font-size: 10px; letter-spacing: .08em; }
 .clothing-page .limited-card-copy { min-height: 0; padding: 22px 0 0; }
-.clothing-page .limited-card-copy::before { display: none; }
 .clothing-page .limited-card-copy h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.22; margin: 9px 0; }
 .clothing-page .limited-card-copy p { font-size: 14px; }
 .clothing-page .limited-note { font-size: 11px; line-height: 1.7; letter-spacing: .03em; text-transform: none; }

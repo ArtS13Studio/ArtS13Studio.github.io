@@ -38,7 +38,7 @@ body.music-controls :is([data-track-play], [data-player-show], [data-search-clea
   --key-engraving-size: 224px auto;
   --key-position: right 58%;
 }
-.music-controls [data-player-mode="sequential"] {
+.music-controls [data-player-mode="repeat-one"] {
   --key-motif: url("controls/spruce-curtain.webp");
   --key-engraving-size: 140px auto;
   --key-position: right 64%;
@@ -103,9 +103,13 @@ body.music-controls :is([data-track-play], [data-player-show], [data-search-clea
   filter: drop-shadow(0 2px 2px #050607) drop-shadow(0 0 4px #a30922a1);
 }
 .music-controls .global-player-transport .global-player-control-icon {
-  width: 24px; height: 24px; translate: none;
+  width: 24px; height: 24px; translate: var(--symbol-x, 0px) var(--symbol-y, 0px);
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / .7));
 }
+/* The usable enamel faces are offset from the geometric centres of the castings. */
+.music-controls [data-player-previous] { --symbol-x: 7px; }
+.music-controls [data-player-next] { --symbol-x: -7px; }
+.music-controls [data-player-toggle] { --symbol-y: -2.5px; }
 .music-controls .global-player-transport button:active { transform: translateY(1px); }
 .music-controls .global-player-transport button .global-player-control-icon,
 .music-controls [data-track-play] .track-play-button-icon { transform: none; }

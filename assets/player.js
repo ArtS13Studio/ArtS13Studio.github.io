@@ -25,7 +25,7 @@ const assetsBase = new URL("./", playerScript?.src ?? window.location.href);
 if (!document.body.classList.contains("music-controls")) {
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = new URL("music-controls.css?v=20261208-forged", assetsBase).href;
+  stylesheet.href = new URL("music-controls.css?v=20261208-alignment", assetsBase).href;
   document.head.append(stylesheet);
   document.body.classList.add("music-controls");
 }
