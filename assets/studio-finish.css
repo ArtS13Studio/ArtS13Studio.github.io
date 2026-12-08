@@ -205,14 +205,19 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Круглые кнопки управления. */
-.global-player-transport button, .global-player-transport button:hover,
 .back-to-top, .back-to-top:hover, .clothing-gallery .gallery-close,
 .clothing-gallery .gallery-prev, .clothing-gallery .gallery-next {
   border: 1px solid #586771; border-image: none; border-radius: 50%; box-shadow: none;
   background: var(--control-surface);
   color: #fff;
 }
-.global-player-transport .global-player-main-button { border: 1px solid #8a5360; border-radius: 50%; background: var(--control-selected); }
+.global-player-transport button, .global-player-transport button:hover {
+  border: 0; border-image: none; border-radius: 50%; box-shadow: none;
+  background: url('controls/silver-feather-round.webp') center / contain no-repeat;
+  color: #fff;
+}
+/* Центр площади треугольника Play на 2⅓ единицы левее центра его viewBox 32×32. */
+.global-player-transport [data-player-main-icon][src$="/play.svg"] { translate: 7.292% 0; }
 .global-player-transport .global-player-control-icon { width: 45%; height: 45%; margin: auto; }
 .track-play-button, .is-playing .track-play-button, .is-current .track-play-button {
   min-height: 54px; padding: 12px 24px; gap: 8px; font-size: 18px;
