@@ -1,6 +1,10 @@
 /* Общие акценты студии: локальные шрифты, серебро, уголь и красная эмаль. */
 @font-face { font-family: Manrope; src: url('fonts/Manrope.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-:root { --brand-title: 'Caesar Dressing Cyrillic', serif; --brand-body: Manrope, sans-serif; --player-height: 0px; }
+:root { --brand-title: 'Caesar Dressing Cyrillic', serif; --brand-body: Manrope, sans-serif; --player-height: 0px;
+  --control-surface: linear-gradient(155deg, #263039, #131c22);
+  --control-selected: linear-gradient(145deg, #4a222d, #23151b);
+  --control-action: repeating-linear-gradient(130deg, transparent 0 4px, #a4bbc432 4px 5px, transparent 5px 8px) left center / 16px 100% no-repeat, linear-gradient(145deg, #2c3941, #162128);
+}
 body, input, textarea, select { font-family: var(--brand-body); }
 body :is(h1,h2,h3,h4), .hero-content h1, .music-library-hero h1, .dark-album-copy h2,
 .album-index-card strong, .global-player-track strong { font-family: var(--brand-title); font-weight: 400; font-synthesis: none; }
@@ -12,29 +16,29 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .studio-header { gap: clamp(14px, 1.8vw, 28px); }
 .studio-music-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex-shrink: 0; color: #eee6dc; font: 400 17px/1.2 var(--brand-title); white-space: nowrap; }
 .studio-music-link span { color: #ed0928; font: 22px/1 var(--brand-body); }
-/* Растровая резьба с реальными материалами; текст и служебные значки отдельно. */
+/* Матовые поверхности кнопок и штриховка основных действий. */
 .brand-button, .lookbook-link, .section-open-button, .button,
 .track-play-button, .is-playing .track-play-button, .is-current .track-play-button {
-  border: 0; border-image: none; border-radius: 0; box-shadow: none;
-  background: url('controls/silver-feather-plaque.webp') center/100% 100% no-repeat;
+  border: 1px solid #54636b; border-image: none; border-radius: 3px; box-shadow: none;
+  background: var(--control-action);
   color: #f4f6f8; text-shadow: 0 2px 4px #000; text-align: center;
   transition: filter .18s, transform .18s;
 }
 .brand-button, .lookbook-link, .section-open-button, .button {
   font: 400 20px/1.25 var(--brand-title); letter-spacing: .025em;
   justify-content: center; gap: 12px; width: 370px; max-width: 100%;
-  min-height: 100px; padding: 23px 66px;
+  min-height: 56px; padding: 14px 28px;
 }
 .brand-button-light:hover, .brand-button:hover, .lookbook-link:hover,
 .section-open-button:hover, .button:hover, .track-play-button:hover {
-  background: url('controls/silver-feather-plaque.webp') center/100% 100% no-repeat;
-  border: 0; border-image: none; box-shadow: none; color: #fff; filter: brightness(1.18);
+  background: var(--control-action);
+  border: 1px solid #92a2aa; border-image: none; box-shadow: none; color: #fff; filter: brightness(1.18);
 }
 .section-open-button::before, .section-open-button::after { content: none; }
 .studio-music-link, .music-search button, .clothing-filters button,
 .clothing-gallery .gallery-zoom, .gallery-original, .global-player-modes .player-mode-button {
   border: 1px solid #45586b; border-image: none; border-radius: 4px;
-  background: linear-gradient(#09121ad9,#090e14e8),url('controls/silver-feather-plaque.webp') center/cover;
+  background: var(--control-surface);
   box-shadow: inset 0 1px #9aaebe33, inset 0 -2px #000; color: #f4f6f8;
   transition: border-color .18s, box-shadow .18s;
 }
@@ -43,7 +47,7 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .global-player-modes .player-mode-button:hover { border-color: #ed0928; color: #fff; }
 .clothing-filters button[aria-pressed=true], .global-player-modes .player-mode-button.is-active {
   border: 1px solid #ed0928; border-image: none;
-  background: linear-gradient(#361018dd,#0a0f17ed),url('controls/silver-feather-plaque.webp') center/cover;
+  background: var(--control-selected);
   box-shadow: inset 0 -2px #ed0928; color: #fff;
 }
 .clothing-filters button { min-height: 46px; padding-inline: 20px; }
@@ -51,18 +55,18 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .studio-music-link[aria-current] { border-color: #ed0928; }
 .autumn-home .brand-button, .brand-button[href*="type=autumn"],
 .autumn-home .brand-button:hover, .brand-button[href*="type=autumn"]:hover {
-  background: url('controls/autumn-plaque.webp') center/100% 100% no-repeat;
-  display: inline-grid; grid-template-columns: 27% minmax(0,1fr) 27%; gap: 0;
-  width: 500px; min-height: 132px; padding: 28px 0; flex-shrink: 0;
+  background: var(--control-selected); border-color: #835361;
+  display: inline-flex; align-items: center;
+  width: 370px; min-height: 56px; padding: 14px 28px; flex-shrink: 0;
 }
-.brand-button .autumn-button-label { grid-column: 2; font: inherit; text-wrap: balance; }
+.brand-button .autumn-button-label { font: inherit; text-wrap: balance; }
 .autumn-home .brand-section-bottom { flex-wrap: wrap; }
 .autumn-home .brand-section-bottom > p { flex: 1 1 auto; }
 .clothing-filters button[data-filter="autumn"] {
-  background: linear-gradient(#170b0ecc,#080d13df),url('controls/autumn-plaque.webp') center/cover;
+  background: linear-gradient(145deg,#32252b,#19171b);
   border-color: #704047;
 }
-.clothing-filters button[data-filter="autumn"][aria-pressed=true] { border-color: #ed0928; box-shadow: inset 0 -2px #ed0928; }
+.clothing-filters button[data-filter="autumn"][aria-pressed=true] { background: var(--control-selected); border-color: #ed0928; box-shadow: inset 0 -2px #ed0928; }
 .autumn-intro { position: relative; overflow: hidden; padding-bottom: 95px !important; }
 .autumn-intro::after { content: ''; position: absolute; pointer-events: none; right: 12px; bottom: -8px; width: 270px; height: 90px; background: url('controls/autumn-plaque.webp') center/contain no-repeat; }
 .autumn-intro p, .autumn-intro h3 { position: relative; z-index: 1; padding-right: 0; }
@@ -117,7 +121,8 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .global-player-track [data-player-status], .library-track-copy > span { background: none; -webkit-text-fill-color: currentColor; }
 .library-track-copy > span { display: block; color: #bdc5ca; font-size: 12px; line-height: 1.5; letter-spacing: .035em; }
 .global-player-options { gap: 0; }
-.global-player-modes .player-mode-button { height: 44px; width: 106px; }
+.global-player-modes .player-mode-button { height: 44px; width: 112px; grid-template-columns: 24px auto; justify-content: center; gap: 7px; padding-inline: 8px; }
+.global-player-modes .player-mode-label { font-size: 15px; letter-spacing: 1px; }
 .global-player .player-mode-icon { -webkit-text-fill-color: #ed0928; background: none; color: #ed0928; font-family: var(--brand-body); }
 .global-player-volume { width: 224px; grid-template-columns: 36px minmax(60px,1fr) 37px; }
 .global-player-volume button { height: 44px; width: 36px; font-family: var(--brand-body); color: #ddd6d1; }
@@ -199,17 +204,18 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
  .brand-hero::after { background: linear-gradient(90deg,#060a0de8,#060a0da3 50%,#060a0d22),linear-gradient(0deg,#0c0f10,transparent 35%); }
 }
 
-/* Круглая серебряная оправа не меняет смысл знакомых символов управления. */
+/* Круглые кнопки управления. */
 .global-player-transport button, .global-player-transport button:hover,
 .back-to-top, .back-to-top:hover, .clothing-gallery .gallery-close,
 .clothing-gallery .gallery-prev, .clothing-gallery .gallery-next {
-  border: 0; border-image: none; border-radius: 50%; box-shadow: none;
-  background: url('controls/silver-feather-round.webp') center/contain no-repeat;
+  border: 1px solid #586771; border-image: none; border-radius: 50%; box-shadow: none;
+  background: var(--control-surface);
   color: #fff;
 }
+.global-player-transport .global-player-main-button { border: 1px solid #8a5360; border-radius: 50%; background: var(--control-selected); }
 .global-player-transport .global-player-control-icon { width: 45%; height: 45%; margin: auto; }
 .track-play-button, .is-playing .track-play-button, .is-current .track-play-button {
-  min-height: 88px; padding: 18px 50px; gap: 8px; font-size: 18px;
+  min-height: 54px; padding: 12px 24px; gap: 8px; font-size: 18px;
 }
 .track-play-button-icon { width: 24px; height: 24px; flex-basis: 24px; }
 .featured-release-play { width: 300px; max-width: 100%; }
@@ -253,12 +259,12 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
  .brand-section-bottom { flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
- .brand-button, .lookbook-link, .section-open-button, .button { min-height: 100px; padding-inline: 58px; font-size: 19px; }
- .autumn-home .brand-button, .brand-button[href*="type=autumn"] { padding: 28px 0; }
+ .brand-button, .lookbook-link, .section-open-button, .button { min-height: 52px; padding-inline: 22px; font-size: 19px; }
+ .autumn-home .brand-button, .brand-button[href*="type=autumn"] { padding: 12px 22px; }
  .studio-music-link { padding-inline: 12px; }
  .global-player-transport button { width: 44px; height: 44px; }
  .global-player-transport .global-player-main-button { width: 48px; height: 48px; }
- .track-play-button, .is-playing .track-play-button, .is-current .track-play-button { min-height: 84px; padding-inline: 48px; }
+ .track-play-button, .is-playing .track-play-button, .is-current .track-play-button { min-height: 48px; padding-inline: 18px; }
  .studio-directions { grid-template-columns: minmax(0,1fr); }
  .studio-directions article { border-bottom: 1px solid #33404a; padding-bottom: 16px; }
  .studio-directions h3 { font-size: 30px; }

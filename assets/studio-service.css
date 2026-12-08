@@ -66,7 +66,7 @@
 .gallery-copy-status { min-height: 1.6em; font: 400 12px/1.6 var(--brand-body); color: #c4d0d8; }
 .gallery-garment-info dd { overflow-wrap: anywhere; }
 .gallery-garment-info > div:last-child { grid-column: 1/-1; }
-.clothing-gallery .gallery-discuss { display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 22px 45px; color: #f4f6f8; text-shadow: 0 2px 4px #000; font: 400 20px/1.25 var(--brand-title); text-align: center; background: url('controls/silver-feather-plaque.webp') center/100% 100% no-repeat; }
+.clothing-gallery .gallery-discuss { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 24px; color: #f4f6f8; text-shadow: 0 2px 4px #000; font: 400 20px/1.25 var(--brand-title); text-align: center; background: var(--control-action); }
 .clothing-gallery .gallery-discuss:hover { filter: brightness(1.18); }
 .clip-frame.video-awaiting { aspect-ratio: auto; }
 .video-launch { position: relative; display: grid; place-content: center; text-align: center; padding: clamp(20px,4vw,55px); min-height: 360px; background: linear-gradient(#060b10c9,#060b10e0),url('music/poka-gorim-cover.webp') center/cover; }

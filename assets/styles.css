@@ -480,7 +480,7 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
 .album-section-header .eyebrow { margin-bottom: 10px; }
 .album-title-note { margin: 12px 0 0; color: var(--accent-blue); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .featured-release {
-  --release-red: #d4313e;
+  --release-red: #ff344d;
   --release-rule: linear-gradient(90deg, #75614a77, #a5866047 42%, #67574544);
   position: relative;
   display: grid;
@@ -507,56 +507,18 @@ h1 { margin-bottom: 24px; font-size: clamp(52px, 7.5vw, 116px); line-height: .88
 .featured-release-story { max-width: 670px; margin: 0; color: #b8c0c6; font-size: 15px; }
 .featured-release-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .featured-release-meta div { min-width: 0; }
-.featured-release-meta dt { margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.featured-release-meta dt { margin-bottom: 4px; color: var(--release-red); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .featured-release-meta dd { margin: 0; color: var(--steel); font-size: 12px; }
 .featured-release-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
 .featured-release-play { min-width: 190px; }
 .featured-release-stitch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  color: #c85652;
-}
-.release-stitch-label {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-}
-.release-stitch-rune {
-  flex: none;
-  width: 30px;
-  height: 36px;
-  fill: #d47460;
-}
-.release-stitch-rune .chalk-grain {
-  fill: none;
-  stroke: #f0ad90;
-  stroke-width: .65;
-  stroke-linecap: round;
-}
-.release-stitch-dashes {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  font: 400 21px/1 "Caesar Dressing Cyrillic", serif;
-}
-.release-stitch-dashes > span {
+  align-self: center;
+  justify-self: center;
   display: grid;
   place-items: center;
-  width: 1em;
-  height: 1em;
-  transform: rotate(90deg);
-}
-.featured-release-stitch b {
-  color: #91827c;
-  font: 400 25px/1 "Caesar Dressing Cyrillic", serif;
+  height: 234px;
+  color: var(--release-red);
+  font: 400 21px/14px "Caesar Dressing Cyrillic", serif;
 }
 .playback-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; padding: 16px 18px; border: 1px solid var(--line); background: rgba(13, 17, 21, .84); }
 .playback-mode-buttons { display: flex; flex-wrap: wrap; gap: 10px; }

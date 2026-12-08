@@ -6,7 +6,7 @@
     display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
     min-height: 44px; width: 90px; padding: 8px; gap: 5px;
     border: 1px solid #45586b; border-radius: 4px; color: #f4f6f8;
-    background: linear-gradient(#09121ad9,#090e14e8),url('controls/silver-feather-plaque.webp') center/cover;
+    background: var(--control-surface);
     box-shadow: inset 0 1px #9aaebe33, inset 0 -2px #000;
     font: 400 18px/1.2 var(--brand-title); white-space: nowrap;
   }
@@ -51,7 +51,7 @@
 .catalog-search > div { display: flex; gap: 12px; max-width: 760px; }
 .catalog-search input { flex: 1; min-width: 0; min-height: 48px; font-size: 16px; border: 1px solid #647784; border-radius: 2px; padding: 12px 16px; background: #0d151d; color: #fff; }
 .catalog-search input::placeholder { color: #abb9c2; }
-.catalog-clear, .catalog-reset { min-height: 48px; cursor: pointer; font: 400 17px/1.3 var(--brand-title); padding: 12px 20px; border: 1px solid #586d7a; color: #fff; background: linear-gradient(#0a141bda,#0a1118df),url('controls/silver-feather-plaque.webp') center/cover; }
+.catalog-clear, .catalog-reset { min-height: 48px; cursor: pointer; font: 400 17px/1.3 var(--brand-title); padding: 12px 20px; border: 1px solid #586d7a; color: #fff; background: var(--control-surface); }
 .catalog-clear:hover, .catalog-reset:hover { border-color: #ed0928; }
 .catalog-empty { padding: 40px 25px; border: 1px solid #445561; text-align: center; }
 .catalog-empty h3 { font-size: 30px; margin-top: 0; }
