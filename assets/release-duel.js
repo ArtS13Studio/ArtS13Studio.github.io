@@ -72,7 +72,7 @@
   let prog = null;
   const U = {};
   const FRAG = `precision highp float; varying vec2 vUv;
-  uniform sampler2D uA, uB; uniform float uT, uAspect, uMode, uTime, uMaxD, uRelA, uRelB, uFlash; uniform vec2 uOrigin;
+  uniform sampler2D uA, uB; uniform float uT, uAspect, uMode, uTime, uMaxD, uRelA, uRelB, uFlash, uFlashR; uniform vec4 uCoverR, uCoverA; uniform vec2 uOrigin;
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
     return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
@@ -106,8 +106,14 @@
     float fogW = .14 + (1. - smoothstep(0., .3, ed)) * .5;
     col += vec3(.6, .78, .95) * fog * fogW * rel;                                     // релиз: морозная дымка
     col += vec3(.5, .46, .5) * fog * fogW * .6 * (1. - rel);                           // антирелиз: дым грозы
-    float red = clamp((col.r - max(col.g, col.b) * 1.1) * 3., 0., 1.);                // вспышка молнии в красных облаках
+    // обложка не вспыхивает: молния только в небе фона
+    vec4 cr = mix(uCoverA, uCoverR, rel);
+    vec2 cd = max(abs(uv - cr.xy) - cr.zw, 0.);
+    float sky = smoothstep(0., .04, length(cd * vec2(uAspect, 1.)));
+    float red = clamp((col.r - max(col.g, col.b) * 1.1) * 3., 0., 1.) * sky;          // вспышка молнии в красных облаках
     col += vec3(1., .16, .12) * red * uFlash * .9 * (1. - rel) + vec3(.35, .06, .06) * uFlash * .12 * (1. - rel);
+    float blue = clamp((col.b - max(col.r, col.g) * 1.05) * 3.2, 0., 1.) * sky;        // вспышка в синих облаках метели
+    col += vec3(.45, .72, 1.) * blue * uFlashR * .85 * rel + vec3(.1, .16, .26) * uFlashR * .14 * rel;
     gl_FragColor = vec4(col, 1.);
   }`;
   function initGL() {
@@ -120,7 +126,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uA', 'uB', 'uT', 'uAspect', 'uMode', 'uTime', 'uMaxD', 'uOrigin', 'uRelA', 'uRelB', 'uFlash'].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
+    ['uA', 'uB', 'uT', 'uAspect', 'uMode', 'uTime', 'uMaxD', 'uOrigin', 'uRelA', 'uRelB', 'uFlash', 'uFlashR', 'uCoverR', 'uCoverA'].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
     gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     return true;
@@ -132,13 +138,16 @@
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
   }
-  // Молния в грозе: короткая двойная вспышка раз в 5–9 секунд.
-  let nextFlash = performance.now() + 2500, flashAt = -1e9;
-  function flashLevel(now) {
-    if (now > nextFlash) { flashAt = now; nextFlash = now + 5000 + Math.random() * 4000; }
-    const k = (now - flashAt) / 1000;
-    return k < 0 || k > .9 ? 0 : Math.max(0, 1 - k / .12) + Math.max(0, .7 - Math.abs(k - .28) / .08) + Math.max(0, .35 * (1 - (k - .3) / .6));
+  // Молнии: короткая двойная вспышка. В грозе антирелиза — раз в 5–9 секунд, в метели релиза — реже, раз в 7–12.
+  function flasher(first, min, spread) {
+    let next = performance.now() + first, at = -1e9;
+    return (now) => {
+      if (now > next) { at = now; next = now + min + Math.random() * spread; }
+      const k = (now - at) / 1000;
+      return k < 0 || k > .9 ? 0 : Math.max(0, 1 - k / .12) + Math.max(0, .7 - Math.abs(k - .28) / .08) + Math.max(0, .35 * (1 - (k - .3) / .6));
+    };
   }
+  const flashAnti = flasher(2500, 5000, 4000), flashRelease = flasher(3500, 7000, 5000);
   function render(a, b, t, mode, origin, maxD, now) {
     gl.viewport(0, 0, glCanvas.width, glCanvas.height);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textures[a]);
@@ -146,7 +155,7 @@
     gl.uniform1f(U.uT, t); gl.uniform1f(U.uAspect, W / H); gl.uniform1f(U.uMode, mode);
     gl.uniform1f(U.uTime, now / 1000); gl.uniform1f(U.uMaxD, maxD); gl.uniform2f(U.uOrigin, origin[0], origin[1]);
     gl.uniform1f(U.uRelA, a === 'release' ? 1 : 0); gl.uniform1f(U.uRelB, b === 'release' ? 1 : 0);
-    gl.uniform1f(U.uFlash, reduced ? 0 : flashLevel(now));
+    gl.uniform1f(U.uFlash, reduced ? 0 : flashAnti(now)); gl.uniform1f(U.uFlashR, reduced ? 0 : flashRelease(now));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   let ctx2d = null;
@@ -278,7 +287,14 @@
     Object.values(scenes).forEach((s) => s.classList.add('is-measuring'));
     sceneCanvases.release = paintScene('release'); sceneCanvases.anti = paintScene('anti');
     Object.values(scenes).forEach((s) => s.classList.remove('is-measuring'));
-    if (prog) { upload('release', sceneCanvases.release); upload('anti', sceneCanvases.anti); }
+    if (prog) {
+      upload('release', sceneCanvases.release); upload('anti', sceneCanvases.anti);
+      // центр и половинные размеры обложек в координатах шейдера (y снизу вверх)
+      [['release', 'uCoverR'], ['anti', 'uCoverA']].forEach(([n, u]) => {
+        const r = rectOf(scenes[n].querySelector('[data-cover-slot]'));
+        gl.uniform4f(U[u], (r.x + r.w / 2) / W, 1 - (r.y + r.h / 2) / H, r.w / 2 / W, r.h / 2 / H);
+      });
+    }
     showIdle();
   }
   const load = (src) => new Promise((ok, fail) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = fail; i.src = src; });
