@@ -195,3 +195,5 @@ a.button[href^="https://vk.me/"]:hover, a.brand-button[href^="https://vk.me/"]:h
 
 /* Клип: обложку «Пока горим» видно под кнопкой запуска. */
 .video-launch { background: linear-gradient(#060b1066, #060b10b8), url('music/poka-gorim-cover.webp') center/cover; }
+.clothing-gallery .gallery-discuss { background: #ed0928; border-color: #ed0928; color: #fff; text-shadow: none; }
+.clothing-gallery .gallery-discuss:hover { background: #c60620; filter: none; }
