@@ -153,3 +153,25 @@
 /* Карточка, на которую ведёт ссылка (#item-06 и т. п.), не получает отдельный фон — только рамку у фото. */
 .clothing-page .limited-card:target { background: transparent !important; }
 .limited-copy-fix, .limited-card-copy .limited-edition-badge { display: block; width: fit-content; margin: 4px 0 14px !important; }
+
+/* Новогодний блок на главной: четыре идеи подарка. */
+.gift-home .brand-section-heading::after { content: none; }
+.gift-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.gift-pick { display: block; padding-bottom: 15px; border-bottom: 1px solid #4b4e4b; color: #eee6dc; text-decoration: none; transition: border-color .2s; }
+.gift-pick img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: contain; background: #151919; }
+.gift-pick h3 { margin: 14px 0 6px; color: #f4f6f8; }
+.gift-pick p { margin: 0; color: #b9b2a8; font-size: 15px; line-height: 1.4; }
+.gift-pick:hover { border-color: #ed0928; }
+.gift-bottom { align-items: center; }
+.gift-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.gift-actions .brand-button { background: #ed0928; color: #fff; }
+.gift-actions .brand-button:hover { background: #c60620; }
+@media (max-width: 900px) { .gift-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } }
+
+/* Страница заказа: короткие три шага над подробными условиями. */
+.order-quick { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 34px; padding: 0; }
+.order-quick li { counter-increment: q; padding: 18px 18px 20px; border: 1px solid rgba(238, 230, 220, .16); background: rgba(255, 255, 255, .03); }
+.order-quick li::before { content: counter(q); display: block; margin-bottom: 8px; color: #ed0928; font: 700 26px/1 Arial, sans-serif; }
+.order-quick strong { display: block; margin-bottom: 6px; }
+.order-quick span { display: block; opacity: .8; font-size: 15px; line-height: 1.45; }
+@media (max-width: 700px) { .order-quick { grid-template-columns: minmax(0, 1fr); } }
