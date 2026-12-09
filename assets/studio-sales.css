@@ -211,3 +211,8 @@ a.button[href^="https://vk.me/"]:hover, a.brand-button[href^="https://vk.me/"]:h
 .video-launch { background: linear-gradient(#060b1059, #060b10a6), url('music/poka-gorim-poster.webp') center/cover; }
 .clothing-gallery .gallery-discuss { background: #ed0928; border-color: #ed0928; color: #fff; text-shadow: none; }
 .clothing-gallery .gallery-discuss:hover { background: #c60620; filter: none; }
+
+/* Цена в карточке каталога — та же, что в магазине ВКонтакте. */
+.catalog-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 12px 0 0 !important; }
+.catalog-price strong { color: #f4f6f8; font: 700 21px/1.1 var(--brand-body, sans-serif); }
+.catalog-price span { color: #9aa4a8; font-size: 12.5px; }
