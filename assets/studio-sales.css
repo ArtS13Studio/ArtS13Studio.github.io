@@ -175,3 +175,23 @@
 .order-quick strong { display: block; margin-bottom: 6px; }
 .order-quick span { display: block; opacity: .8; font-size: 15px; line-height: 1.45; }
 @media (max-width: 700px) { .order-quick { grid-template-columns: minmax(0, 1fr); } }
+
+/* Квадраты «1-2-3» одной высоты: общий отступ между пунктами списка здесь не нужен. */
+.service-copy .order-quick { padding-left: 0; align-items: stretch; }
+.service-copy .order-quick li { margin: 0; display: flex; flex-direction: column; }
+.service-copy .order-quick li + li { margin-top: 0; }
+
+/* Одно правило для действия «написать нам»: красная кнопка, как «Заказать» в шапке. */
+a.button[href^="https://vk.me/"], a.brand-button[href^="https://vk.me/"] {
+  background: #ed0928; border-color: #ed0928; color: #fff; text-shadow: none;
+}
+a.button[href^="https://vk.me/"]:hover, a.brand-button[href^="https://vk.me/"]:hover {
+  background: #c60620; border-color: #c60620; filter: none;
+}
+
+/* Осенняя плашка с рябиной убрана: декор заменим новыми рисунками. */
+.service-hero::after, .autumn-intro::after { content: none !important; }
+.print-menu { background: linear-gradient(100deg, #0b141bf2, #101821e8); }
+
+/* Клип: обложку «Пока горим» видно под кнопкой запуска. */
+.video-launch { background: linear-gradient(#060b1066, #060b10b8), url('music/poka-gorim-cover.webp') center/cover; }
