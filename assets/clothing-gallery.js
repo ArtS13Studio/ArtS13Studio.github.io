@@ -24,6 +24,13 @@
       description: card.querySelector('.limited-card-copy p').textContent,
       images: [{ src: img.getAttribute('src'), alt: img.alt, caption: card.dataset.art ? 'Макет · принт на груди' : 'Исходное изображение вещи' }, ...(card.dataset.art ? [{src: card.dataset.art, alt: `${title} — оригинальный рисунок`, caption: 'Принт крупно · исходный рисунок', label: 'Принт'}] : [])]
     });
+    // Готовые кадры дизайн-проекта (худи): «путь|подпись;путь|подпись».
+    if (card.dataset.frames) {
+      galleries.get(card.dataset.gallery).images = card.dataset.frames.split(';').map(item => {
+        const [src, caption] = item.split('|');
+        return { src, alt: `${title} — ${caption.toLocaleLowerCase('ru')}`, caption, label: caption };
+      });
+    }
   });
 
   // Координаты фрагментов исходного макета, а НЕ новые фотографии и не перерисованные принты.
@@ -33,7 +40,7 @@
     back: { x: .47, y: .13, w: .53, h: .82 }
   };
   galleries.forEach((gallery, key) => {
-    if (key.startsWith('autumn-')) return;
+    if (key.startsWith('autumn-') || key.startsWith('hoodie-')) return;
     const base = gallery.images[0];
     const number = Number(key.replace('limited-', ''));
     const paired = (number >= 6 && number <= 13) || key.startsWith('wolf-') || key.startsWith('custom23-');
