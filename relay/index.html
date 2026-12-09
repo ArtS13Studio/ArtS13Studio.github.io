@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>relay</title></head>
+<body>
+<script>
+// Служебная страница: отдаёт картинки сайта окну ВКонтакте, которое её встроило (загрузка фото в карточки товаров).
+// Принимает только запросы от vk.ru / vk.com и только пути внутри /assets/.
+(() => {
+  const allowed = ['https://vk.ru', 'https://vk.com'];
+  window.addEventListener('message', async (e) => {
+    if (!allowed.includes(e.origin) || !e.data || e.data.kind !== 'want') return;
+    const files = {};
+    for (const path of e.data.paths || []) {
+      if (typeof path !== 'string' || !path.startsWith('/assets/') || path.includes('..')) continue;
+      try { const r = await fetch(path, { cache: 'no-store' }); if (r.ok) files[path] = await r.blob(); } catch (_) {}
+    }
+    e.source.postMessage({ kind: 'imgs', id: e.data.id, files }, e.origin);
+  });
+  if (window.parent !== window) window.parent.postMessage({ kind: 'relay-ready' }, '*');
+})();
+</script>
+</body></html>
