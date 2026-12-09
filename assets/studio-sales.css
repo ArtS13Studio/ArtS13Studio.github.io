@@ -189,11 +189,25 @@ a.button[href^="https://vk.me/"]:hover, a.brand-button[href^="https://vk.me/"]:h
   background: #c60620; border-color: #c60620; filter: none;
 }
 
-/* Осенняя плашка с рябиной убрана: декор заменим новыми рисунками. */
-.service-hero::after, .autumn-intro::after { content: none !important; }
-.print-menu { background: linear-gradient(100deg, #0b141bf2, #101821e8); }
+/* Северный разделитель с вороном вместо осенней плашки. */
+.service-hero::after {
+  content: '' !important; right: auto; left: 50%; bottom: -42px; width: min(720px, 100%); height: 84px;
+  transform: translateX(-50%); opacity: 1;
+  background: url('controls/nordic-divider.webp') center/contain no-repeat;
+}
+.service-hero { margin-bottom: 64px; border-bottom-color: transparent; }
+.autumn-intro::after { content: none !important; }
+.autumn-intro { padding-bottom: 64px !important; }
+.autumn-intro::before {
+  content: ''; position: absolute; pointer-events: none; left: 50%; bottom: 10px; width: min(520px, 80%); height: 60px;
+  transform: translateX(-50%); background: url('controls/nordic-divider-small.webp') center/contain no-repeat;
+}
+@media (max-width: 700px) { .service-hero::after { height: 56px; bottom: -28px; } .service-hero { margin-bottom: 46px; } }
 
-/* Клип: обложку «Пока горим» видно под кнопкой запуска. */
-.video-launch { background: linear-gradient(#060b1066, #060b10b8), url('music/poka-gorim-cover.webp') center/cover; }
+/* Полиграфия: тёмная бумага с тиснёным вороном справа. */
+.print-menu { background: linear-gradient(90deg, #0b141bf0 0%, #0b141bd9 55%, #0b141b40 100%), url('controls/print-paper.webp') right center/cover no-repeat; }
+
+/* Клип «Пока горим»: кадр мастерской под кнопкой запуска. */
+.video-launch { background: linear-gradient(#060b1059, #060b10a6), url('music/poka-gorim-poster.webp') center/cover; }
 .clothing-gallery .gallery-discuss { background: #ed0928; border-color: #ed0928; color: #fff; text-shadow: none; }
 .clothing-gallery .gallery-discuss:hover { background: #c60620; filter: none; }
